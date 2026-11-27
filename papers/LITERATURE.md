@@ -2,7 +2,7 @@
 
 Quick path for agents: read this file first, then open `md/<id>.md` for the part you need. Page markers `<!-- page N -->` let you cite `md/<id>.md, p. N`.
 
-Layout: `pdf/<id>.pdf` is the downloaded copy, `md/<id>.md` is `pdftotext -layout` output. Regenerate all Markdown with `uv run python papers/scripts/pdf_to_md.py`. Only open-access copies are stored here; no paywalled PDF is redistributed. Downloaded 2026-11-28.
+Layout: `pdf/<id>.pdf` holds the local copy (gitignored) and `md/<id>.md` is `pdftotext -layout` output. Regenerate all Markdown with `uv run python papers/scripts/pdf_to_md.py`. Paywalled full text stays local; its Markdown is also gitignored. Corpus updated 2026-11-28.
 
 ## Fast lookup
 
@@ -33,17 +33,17 @@ Layout: `pdf/<id>.pdf` is the downloaded copy, `md/<id>.md` is `pdftotext -layou
 
 ## Manuscript reference inventory
 
-`docs/REFERENCES.md` lists 25 entries. Status on 2026-11-28: 11 have a local text, 11 are open access but block scripted downloads (a browser works), 3 are paywalled. A dash in `Local` means the claim must currently come from the abstract or citation record.
+`docs/REFERENCES.md` lists 25 entries. Status on 2026-11-28: 23 have a local PDF and Markdown, 2 are still missing. Three local files are paywalled originals (ref01 IEEE, ref04 Elsevier, ref23 SAGE); their Markdown is gitignored and kept for local reading only.
 
 | # | Reference | DOI | Access | Local |
 |---|---|---|---|---|
-| 1 | Hwang & Utami 2026, SocioMathLLM | 10.1109/TLT.2026.3677266 | paywalled (IEEE) | knowledge/SOCIOM~1.md |
-| 2 | Das et al. 2021, AQG survey | 10.1186/s41039-021-00151-1 | OA, bot-blocked (SpringerOpen) | - |
-| 3 | Kurdi et al. 2020, AQG review | 10.1007/s40593-019-00186-y | OA, bot-blocked (Springer) | - |
-| 4 | Holling et al. 2009, probability items | 10.1016/j.stueduc.2009.10.004 | paywalled (Elsevier) | - |
+| 1 | Hwang & Utami 2026, SocioMathLLM | 10.1109/TLT.2026.3677266 | local, paywalled | ref01-hwang-2026 (md local-only) |
+| 2 | Das et al. 2021, AQG survey | 10.1186/s41039-021-00151-1 | local | ref02-das-2021 |
+| 3 | Kurdi et al. 2020, AQG review | 10.1007/s40593-019-00186-y | OA, missing | - |
+| 4 | Holling et al. 2009, probability items | 10.1016/j.stueduc.2009.10.004 | local, paywalled | ref04-holling-2009 (md local-only) |
 | 5 | Circi et al. 2023, AIG foundations | 10.3389/feduc.2023.858273 | local | ref05-circi-2023 |
-| 6 | Hommel et al. 2022, transformer AIG | 10.1007/s11336-021-09823-9 | OA, bot-blocked (PMC9166894) | - |
-| 7 | Ling & Afzaal 2024, LLM Q/A pairs | 10.1016/j.caeai.2024.100252 | OA, bot-blocked (Elsevier) | - |
+| 6 | Hommel et al. 2022, transformer AIG | 10.1007/s11336-021-09823-9 | local | ref06-hommel-2022 |
+| 7 | Ling & Afzaal 2024, LLM Q/A pairs | 10.1016/j.caeai.2024.100252 | OA, missing | - |
 | 8 | Xu et al. 2021, procedural problems | 10.17083/ijsg.v8i2.396 | local | ref08-xu-2021 |
 | 9 | Zhang et al. 2020, MWP solver survey | 10.1109/TPAMI.2019.2914054 | local, arXiv version | ref09-zhang-2020 |
 | 10 | Bewersdorff et al. 2025, MLLM in science | 10.1016/j.lindif.2024.102601 | local, arXiv 2401.00832 | ref10-bewersdorff-2025 |
@@ -51,46 +51,39 @@ Layout: `pdf/<id>.pdf` is the downloaded copy, `md/<id>.md` is `pdftotext -layou
 | 12 | Wang et al. 2025, LLM for education | 10.1109/MSP.2025.3594309 | local, arXiv 2403.18105 | ref12-wang-2025 |
 | 13 | Kasneci et al. 2023, ChatGPT for good | 10.1016/j.lindif.2023.102274 | local, LMU accepted copy | ref13-kasneci-2023 |
 | 14 | Yan et al. 2024, LLM challenges review | 10.1111/bjet.13370 | local, arXiv 2303.13379 | ref14-yan-2024 |
-| 15 | Li et al. 2026, core competencies | 10.1007/s10791-026-10542-x | OA, bot-blocked (Springer) | - |
-| 16 | Liu et al. 2025, prompt engineering tutorial | 10.2196/72644 | OA, bot-blocked (JMIR, PMC12439060) | - |
-| 17 | Meshkin et al. 2024, zero/few-shot | 10.1093/bib/bbae354 | OA, bot-blocked (OUP, PMC11342240) | - |
+| 15 | Li et al. 2026, core competencies | 10.1007/s10791-026-10542-x | local | ref15-li-2026 |
+| 16 | Liu et al. 2025, prompt engineering tutorial | 10.2196/72644 | local | ref16-liu-2025 |
+| 17 | Meshkin et al. 2024, zero/few-shot | 10.1093/bib/bbae354 | local | ref17-meshkin-2024 |
 | 18 | Beurer-Kellner et al. 2023, LMQL | 10.1145/3591300 | local, arXiv extended | 2023-beurer-kellner-lmql |
-| 19 | Nadas 2026, LLM judges survey | 10.1007/s10462-026-11652-0 | OA, bot-blocked (Springer) | - |
+| 19 | Nadas 2026, LLM judges survey | 10.1007/s10462-026-11652-0 | local | ref19-nadas-2026 |
 | 20 | Crupi et al. 2025, judge for code | 10.1109/TSE.2025.3586082 | local, arXiv 2507.16587 | 2025-crupi-llm-judge-code |
 | 21 | Wang et al. 2025, judge vs human | 10.1145/3728963 | local, arXiv 2502.06193 | 2025-wang-llm-judge-se |
-| 22 | Koo & Li 2016, ICC guideline | 10.1016/j.jcm.2016.02.012 | OA, bot-blocked (PMC4913118) | - |
-| 23 | Esmonde 2009, cooperative learning | 10.3102/0034654309332562 | paywalled (SAGE) | - |
-| 24 | Lin et al. 2015, collaborative assessment | 10.1007/s40692-015-0038-x | OA, bot-blocked (Springer) | - |
-| 25 | Ekstrom et al. 2024, social robot math | 10.1007/s10639-024-12926-2 | OA, bot-blocked (Springer) | - |
+| 22 | Koo & Li 2016, ICC guideline | 10.1016/j.jcm.2016.02.012 | local | ref22-koo-2016 |
+| 23 | Esmonde 2009, cooperative learning | 10.3102/0034654309332562 | local, paywalled | ref23-esmonde-2009 (md local-only) |
+| 24 | Lin et al. 2015, collaborative assessment | 10.1007/s40692-015-0038-x | local | ref24-lin-2015 |
+| 25 | Ekstrom et al. 2024, social robot math | 10.1007/s10639-024-12926-2 | local | ref25-ekstrom-2024 |
 
 **Preprint caveat.** Local files for #9, #10, #11, #12, #14, #18, #20, #21 are author or arXiv versions, so page numbers differ from the published article. Cite the DOI, and cite a page only after checking the published PDF (or the local page marker for arXiv-only claims).
 
-## Manual download checklist
+## Two files still missing
 
-Save each file under the exact name below, then run `uv run python papers/scripts/pdf_to_md.py`. Do not rename after conversion; the index keys on the stem.
+Both download attempts saved an HTML "Security verification" page instead of a PDF. Open the page in a browser, download, and save under the exact name:
 
 | Save as | Open this |
 |---|---|
-| `ref01-hwang-2026.pdf` | https://doi.org/10.1109/TLT.2026.3677266 (institution login) |
-| `ref02-das-2021.pdf` | https://doi.org/10.1186/s41039-021-00151-1 |
 | `ref03-kurdi-2020.pdf` | https://doi.org/10.1007/s40593-019-00186-y |
-| `ref04-holling-2009.pdf` | https://doi.org/10.1016/j.stueduc.2009.10.004 (institution login) |
-| `ref06-hommel-2022.pdf` | https://pmc.ncbi.nlm.nih.gov/articles/PMC9166894/ |
 | `ref07-ling-2024.pdf` | https://doi.org/10.1016/j.caeai.2024.100252 |
-| `ref15-li-2026.pdf` | https://doi.org/10.1007/s10791-026-10542-x |
-| `ref16-liu-2025.pdf` | https://pmc.ncbi.nlm.nih.gov/articles/PMC12439060/ |
-| `ref17-meshkin-2024.pdf` | https://pmc.ncbi.nlm.nih.gov/articles/PMC11342240/ |
-| `ref19-nadas-2026.pdf` | https://doi.org/10.1007/s10462-026-11652-0 |
-| `ref22-koo-2016.pdf` | https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/ |
-| `ref23-esmonde-2009.pdf` | https://doi.org/10.3102/0034654309332562 (institution login) |
-| `ref24-lin-2015.pdf` | https://doi.org/10.1007/s40692-015-0038-x |
-| `ref25-ekstrom-2024.pdf` | https://doi.org/10.1007/s10639-024-12926-2 |
 
-The 11 "bot-blocked" items above returned a JavaScript challenge to `curl`; the DOI or PMC page succeeds in a normal browser. The three paywalled items need an institutional session.
+Then run `uv run python papers/scripts/pdf_to_md.py`.
+
+## Copyright boundary
+
+`papers/pdf/` is gitignored. Markdown for the 20 open-access items is committed; the three paywalled items stay local because their full text may not be redistributed. A fresh clone therefore has 20 of 23 texts and needs the PDFs (or an institution login) for ref01, ref04, ref23.
+
 
 ## Still missing
 
 - No paper evaluates LLM-generated *collaborative debugging tasks*; the closest are exercise generation (Sarsa et al.) and debugging benchmarks (Tian et al., Jimenez et al.). State this as a gap, not as evidence for our design.
 - No public dataset carries peer-peer debugging dialogue with social labels; pair-discourse work (Rodrigo) is chat-only and small.
-- SocioMathLLM (10.1109/TLT.2026.3677266) has no open-access PDF. Until an institutional copy is saved as `ref01-hwang-2026.pdf`, read `knowledge/SOCIOM~1.md`, which is a local extract of the published article.
+- SocioMathLLM (10.1109/TLT.2026.3677266) is now local as `ref01-hwang-2026.pdf`, but its Markdown is gitignored. A fresh clone should read `knowledge/SOCIOM~1.md`, which is a committed extract of the published article.
 

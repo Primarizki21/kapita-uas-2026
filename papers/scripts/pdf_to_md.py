@@ -49,6 +49,9 @@ def main() -> None:
     MD.mkdir(exist_ok=True)
     targets = [Path(arg) for arg in sys.argv[1:]] or sorted(PDF.glob("*.pdf"))
     for pdf in targets:
+        if pdf.read_bytes()[:4] != b"%PDF":
+            print(f"skip (not a PDF): {pdf.name}")
+            continue
         out = convert(pdf)
         print(f"{pdf.name} -> {out.relative_to(ROOT)}")
 
