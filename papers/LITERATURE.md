@@ -33,7 +33,7 @@ Layout: `pdf/<id>.pdf` holds the local copy (gitignored) and `md/<id>.md` is `pd
 
 ## Manuscript reference inventory
 
-`docs/REFERENCES.md` lists 25 entries. Status on 2026-11-28: 23 have a local PDF and Markdown, 2 are still missing. Three local files are paywalled originals (ref01 IEEE, ref04 Elsevier, ref23 SAGE); their Markdown is gitignored and kept for local reading only.
+`docs/REFERENCES.md` lists 25 entries. Status on 2026-11-28: 24 have a local PDF and Markdown, ref03 is still missing. Three local files are paywalled originals (ref01 IEEE, ref04 Elsevier, ref23 SAGE); their Markdown is gitignored and kept for local reading only.
 
 | # | Reference | DOI | Access | Local |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Layout: `pdf/<id>.pdf` holds the local copy (gitignored) and `md/<id>.md` is `pd
 | 4 | Holling et al. 2009, probability items | 10.1016/j.stueduc.2009.10.004 | local, paywalled | ref04-holling-2009 (md local-only) |
 | 5 | Circi et al. 2023, AIG foundations | 10.3389/feduc.2023.858273 | local | ref05-circi-2023 |
 | 6 | Hommel et al. 2022, transformer AIG | 10.1007/s11336-021-09823-9 | local | ref06-hommel-2022 |
-| 7 | Ling & Afzaal 2024, LLM Q/A pairs | 10.1016/j.caeai.2024.100252 | OA, missing | - |
+| 7 | Ling & Afzaal 2024, LLM Q/A pairs | 10.1016/j.caeai.2024.100252 | local, DiVA repository copy | ref07-ling-2024 |
 | 8 | Xu et al. 2021, procedural problems | 10.17083/ijsg.v8i2.396 | local | ref08-xu-2021 |
 | 9 | Zhang et al. 2020, MWP solver survey | 10.1109/TPAMI.2019.2914054 | local, arXiv version | ref09-zhang-2020 |
 | 10 | Bewersdorff et al. 2025, MLLM in science | 10.1016/j.lindif.2024.102601 | local, arXiv 2401.00832 | ref10-bewersdorff-2025 |
@@ -65,20 +65,19 @@ Layout: `pdf/<id>.pdf` holds the local copy (gitignored) and `md/<id>.md` is `pd
 
 **Preprint caveat.** Local files for #9, #10, #11, #12, #14, #18, #20, #21 are author or arXiv versions, so page numbers differ from the published article. Cite the DOI, and cite a page only after checking the published PDF (or the local page marker for arXiv-only claims).
 
-## Two files still missing
+## One file still missing
 
-Both download attempts saved an HTML "Security verification" page instead of a PDF. Open the page in a browser, download, and save under the exact name:
+`ref07` is settled: the DiVA repository copy at `https://su.diva-portal.org/smash/get/diva2%3A1888261/FULLTEXT01.pdf` is the published Elsevier layout (CC BY). `ref03` could not be fetched: Springer serves a JavaScript "Security verification" page to both `curl` and the browser download, and Unpaywall, OpenAIRE, Manchester eRepository, and CORE list no second copy.
 
 | Save as | Open this |
 |---|---|
-| `ref03-kurdi-2020.pdf` | https://doi.org/10.1007/s40593-019-00186-y |
-| `ref07-ling-2024.pdf` | https://doi.org/10.1016/j.caeai.2024.100252 |
+| `ref03-kurdi-2020.pdf` | https://link.springer.com/article/10.1007/s40593-019-00186-y |
 
-Then run `uv run python papers/scripts/pdf_to_md.py`.
+Open the article page first, wait for it to render, then use the page's own Download PDF control; saving the PDF link directly returns the challenge page. Drop the file into `papers/pdf/` and run `uv run python papers/scripts/pdf_to_md.py`.
 
 ## Copyright boundary
 
-`papers/pdf/` is gitignored. Markdown for the 20 open-access items is committed; the three paywalled items stay local because their full text may not be redistributed. A fresh clone therefore has 20 of 23 texts and needs the PDFs (or an institution login) for ref01, ref04, ref23.
+`papers/pdf/` is gitignored. Markdown for the 21 open-access items is committed; the three paywalled items stay local because their full text may not be redistributed. A fresh clone therefore has 21 of 24 texts and needs the PDFs (or an institution login) for ref01, ref04, ref23.
 
 
 ## Still missing
