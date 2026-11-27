@@ -21,6 +21,7 @@ data/raw/
 data/processed/
 results/
 experiments/outputs/
+papers/pdf/
 penilaian-anggota*/
 *penilaian-anggota*
 *peer-eval*
