@@ -81,6 +81,38 @@ def plot_judge(metrics: dict) -> None:
     plt.close(fig)
 
 
+def plot_ablations(metrics: dict) -> None:
+    path = EXP_DIR / "ablations.json"
+    if not path.is_file():
+        print("[skip] ablation scores: ablations.json not found")
+        return
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    full = (metrics.get("generation") or {}).get("mean_by_dimension") or {}
+    arms = {"full": full}
+    arms.update({name: data["mean_by_dimension"] for name, data in payload["arms"].items()})
+    dimensions = [d for d in full if all(d in scores for scores in arms.values())]
+    if not dimensions:
+        print("[skip] ablation scores: no shared dimensions")
+        return
+    config = yaml.safe_load((EXP_DIR / "config.yaml").read_text(encoding="utf-8"))
+    scale = config["judge"]["scale_max"]
+    width = 0.2
+    positions = range(len(dimensions))
+    fig, ax = plt.subplots(figsize=(10, 4))
+    for index, (name, scores) in enumerate(arms.items()):
+        offset = (index - (len(arms) - 1) / 2) * width
+        ax.bar([p + offset for p in positions], [scores[d] for d in dimensions],
+               width=width, label=name)
+    ax.set_xticks(list(positions), dimensions, rotation=20, ha="right")
+    ax.set_ylim(0, scale)
+    ax.set_ylabel(f"mean score (1-{scale})")
+    ax.set_title("EXP-001 leave-one-out ablations")
+    ax.legend(ncol=4, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "ablation_scores.png", dpi=150)
+    plt.close(fig)
+
+
 def plot_failures(summary: dict, metrics: dict) -> None:
     compile_failures = sum(
         1 for row in metrics.get("execution_per_item", [])
@@ -107,6 +139,7 @@ def main() -> None:
     plot_stage_timeline(summary)
     plot_pass_rates(metrics)
     plot_judge(metrics)
+    plot_ablations(metrics)
     plot_failures(summary, metrics)
     print(f"figures: {OUT_DIR}")
 

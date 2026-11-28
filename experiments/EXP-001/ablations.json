@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-11-28T02:12:58.222663+00:00",
+  "source_run_id": "EXP-001-20261128T010730841371Z-543b9501",
+  "config_sha256": "543b9501bc591b88f942f1666df14ab826ca898871ae5af8be2b3a0fc3792cab",
+  "model": "deepseek-v4.1-flash",
+  "seed": 20261123,
+  "n_items": 20,
+  "arms": {
+    "no_context": {
+      "n_items": 20,
+      "judge_parseable": 19,
+      "mean_by_dimension": {
+        "authenticity": 5,
+        "clarity": 4.9825,
+        "profile_fit": 4.9825,
+        "no_leakage": 4.9649,
+        "collaboration": 5,
+        "cooperation": 5,
+        "negotiation": 4.9474,
+        "ideas_sharing": 5
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.0,
+        "clarity": 0.0248,
+        "profile_fit": 0.0248,
+        "no_leakage": 0.0248,
+        "collaboration": 0.0,
+        "cooperation": 0.0,
+        "negotiation": 0.0744,
+        "ideas_sharing": 0.0
+      },
+      "leakage": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 0,
+        "any_signal": 0
+      },
+      "samples_per_item": 3
+    },
+    "no_personalization": {
+      "n_items": 20,
+      "judge_parseable": 20,
+      "mean_by_dimension": {
+        "authenticity": 5,
+        "clarity": 5,
+        "profile_fit": 4.9001,
+        "no_leakage": 4.9666,
+        "collaboration": 4.9833,
+        "cooperation": 5,
+        "negotiation": 4.95,
+        "ideas_sharing": 4.9833
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.0,
+        "clarity": 0.0,
+        "profile_fit": 0.0706,
+        "no_leakage": 0.0235,
+        "collaboration": 0.0235,
+        "cooperation": 0.0,
+        "negotiation": 0.0707,
+        "ideas_sharing": 0.0235
+      },
+      "leakage": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 0,
+        "any_signal": 0
+      },
+      "samples_per_item": 3
+    },
+    "no_socialization": {
+      "n_items": 20,
+      "judge_parseable": 20,
+      "mean_by_dimension": {
+        "authenticity": 4.9833,
+        "clarity": 5,
+        "profile_fit": 4.4,
+        "no_leakage": 5,
+        "collaboration": 4.0,
+        "cooperation": 3.9834,
+        "negotiation": 3.2834,
+        "ideas_sharing": 4.0
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.0235,
+        "clarity": 0.0,
+        "profile_fit": 0.3061,
+        "no_leakage": 0.0,
+        "collaboration": 0.482,
+        "cooperation": 0.4992,
+        "negotiation": 0.5403,
+        "ideas_sharing": 0.482
+      },
+      "leakage": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 0,
+        "any_signal": 0
+      },
+      "samples_per_item": 3
+    }
+  }
+}

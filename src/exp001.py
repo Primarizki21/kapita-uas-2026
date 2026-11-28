@@ -507,14 +507,21 @@ def judge_task(
     }
 
 
-def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> dict:
+def generation_for_item(
+    item: dict, cfg: dict, session: str, trace: RunLog, arm: str = "full"
+) -> dict:
     statement = item["statement"]
     buggy = item["buggy_code"]
     profile = pair_profile(item)
+    context_block = (
+        f"Authentic problem statement:\n{statement}\n\n"
+        if arm != "no_context"
+        else "The original problem statement is withheld; infer the goal from the code and tests.\n\n"
+    )
 
     context_prompt = (
         "You are designing a debugging exercise for introductory C programmers.\n"
-        f"Authentic problem statement:\n{statement}\n\n"
+        f"{context_block}"
         f"Buggy student code:\n{buggy}\n\n"
         f"Bundled tests (stdin -> expected stdout):\n{tests_brief(item)}\n\n"
         "Produce five distinct candidate exercises. Use exactly five blocks starting "
@@ -541,60 +548,70 @@ def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> d
                 "final_task": "", "judge_raw": [], "judge_scores": {}, "judge_sd": {},
                 "judge_parse_ok": False, "error": "candidates"}
 
-    persona = (
-        f"{profile}\n\nReview these five candidates:\n{candidates}\n\n"
-        "First reject every candidate that names the faulty line, function, variable, "
-        "operator, or root cause, or that states or implies the correction. "
-        "Then evaluate the remaining candidates step by step against four criteria: "
-        "(1) answerability, (2) structure and clarity, "
-        "(3) support for multiple solution strategies, "
-        "(4) alignment with the pair profile above. "
-        "Reply with 'SELECTED: <number>' and a two-sentence justification. "
-        "If every candidate leaks, reply 'SELECTED: none'.\n"
-    )
-    selection, chosen = "", None
-    for attempt in range(2):
-        selection = call_llm_traced(cfg, [role(persona)], session, trace, "selection")
-        number = parse_selection(selection)
-        chosen = blocks.get(number) if number else None
-        if chosen:
-            break
-        trace.event(
-            "selection_parse_failed", attempt=attempt + 1,
-            error_class="SelectionParseError", selected=number,
+    if arm == "no_personalization":
+        selection, chosen = "candidate 1 (personalization ablated)", blocks.get(1)
+    else:
+        persona = (
+            f"{profile}\n\nReview these five candidates:\n{candidates}\n\n"
+            "First reject every candidate that names the faulty line, function, variable, "
+            "operator, or root cause, or that states or implies the correction. "
+            "Then evaluate the remaining candidates step by step against four criteria: "
+            "(1) answerability, (2) structure and clarity, "
+            "(3) support for multiple solution strategies, "
+            "(4) alignment with the pair profile above. "
+            "Reply with 'SELECTED: <number>' and a two-sentence justification. "
+            "If every candidate leaks, reply 'SELECTED: none'.\n"
         )
+        selection, chosen = "", None
+        for attempt in range(2):
+            selection = call_llm_traced(cfg, [role(persona)], session, trace, "selection")
+            number = parse_selection(selection)
+            chosen = blocks.get(number) if number else None
+            if chosen:
+                break
+            trace.event(
+                "selection_parse_failed", attempt=attempt + 1,
+                error_class="SelectionParseError", selected=number,
+            )
     if chosen is None:
         return {"item_id": item["item_id"], "candidates": candidates, "selection": selection,
                 "final_task": "", "judge_raw": [], "judge_scores": {}, "judge_sd": {},
                 "judge_parse_ok": False, "error": "selection"}
 
     sections = {}
-    for name, hints in SOCIAL_HINTS.items():
-        definition = cfg["judge"]["rubric"][name]["definition"]
-        section_prompt = (
-            "You are writing one section of a collaborative debugging task for introductory C students.\n"
-            f"Selected task:\n{chosen}\n\nPair profile:\n{profile}\n\n"
-            f"Competency: {name}.\nDefinition: {definition}\n"
-            "Examples of the interaction hint to write:\n"
-            + "\n".join(f"- {hint}" for hint in hints)
-            + f"\n\nRewrite the task so it elicits {name}. Keep the observable symptom, "
-            "the bundled tests, and the constraint. If the selected task names the faulty "
-            "line, function, variable, operator, or root cause, remove that diagnosis. "
-            "Do not state, quote, or imply the correction, and do not apply it. "
-            f"Reply with one section starting '{name.upper()}:' followed by the instruction for the pair."
+    if arm != "no_socialization":
+        profile_block = (
+            f"Pair profile:\n{profile}\n\n" if arm != "no_personalization" else ""
         )
-        section = call_llm_traced(
-            cfg, [role(section_prompt)], session, trace, f"social-{name}"
-        )
-        sections[name] = re.sub(
-            rf"^\s*{name.upper()}\s*:\s*", "", section, flags=re.IGNORECASE
-        ).strip()
+        for name, hints in SOCIAL_HINTS.items():
+            definition = cfg["judge"]["rubric"][name]["definition"]
+            section_prompt = (
+                "You are writing one section of a collaborative debugging task for introductory C students.\n"
+                f"Selected task:\n{chosen}\n\n{profile_block}"
+                f"Competency: {name}.\nDefinition: {definition}\n"
+                "Examples of the interaction hint to write:\n"
+                + "\n".join(f"- {hint}" for hint in hints)
+                + f"\n\nRewrite the task so it elicits {name}. Keep the observable symptom, "
+                "the bundled tests, and the constraint. If the selected task names the faulty "
+                "line, function, variable, operator, or root cause, remove that diagnosis. "
+                "Do not state, quote, or imply the correction, and do not apply it. "
+                f"Reply with one section starting '{name.upper()}:' followed by the instruction for the pair."
+            )
+            section = call_llm_traced(
+                cfg, [role(section_prompt)], session, trace, f"social-{name}"
+            )
+            sections[name] = re.sub(
+                rf"^\s*{name.upper()}\s*:\s*", "", section, flags=re.IGNORECASE
+            ).strip()
 
-    final_task = chosen + "\n\n" + "\n\n".join(
-        f"{name.upper()}: {sections[name]}" for name in SOCIAL_HINTS
+    final_task = chosen if arm == "no_socialization" else (
+        chosen + "\n\n" + "\n\n".join(
+            f"{name.upper()}: {sections[name]}" for name in SOCIAL_HINTS
+        )
     )
     return {
         "item_id": item["item_id"],
+        "arm": arm,
         "profile": profile,
         "candidates": candidates,
         "selection": selection,

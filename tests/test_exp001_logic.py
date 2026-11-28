@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import exp001
 from exp001 import (
     added_lines,
+    generation_for_item,
     judge_prompt,
     leakage_signals,
     pair_profile,
@@ -106,6 +107,59 @@ class LeakageAuditTest(unittest.TestCase):
         text = tests_brief(item)
         self.assertIn("input '2' -> expected '4'", text)
         self.assertIn("input '3' -> expected '9'", text)
+
+
+class AblationTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.item = {
+            "item_id": "Lab-1-1-1", "difficulty_proxy": 1,
+            "statement": "STATEMENT_SENTINEL", "buggy_code": "int main(){}",
+            "tests": [["1", "2"]],
+        }
+        self.cfg = {
+            "model": {},
+            "judge": {"rubric": {
+                name: {"definition": f"{name} definition"}
+                for name in ("collaboration", "cooperation", "negotiation", "ideas_sharing")
+            }},
+        }
+        self.prompts = []
+        self.modules = []
+
+    def fake_call(self, cfg, messages, session, trace, module, **kwargs):
+        self.prompts.append(messages[0]["content"])
+        self.modules.append(module)
+        if module == "candidates":
+            return "\n".join(f"CANDIDATE {i}: symptom {i}" for i in range(1, 6))
+        if module == "selection":
+            return "SELECTED: 2"
+        if module.startswith("social-"):
+            return f"{module[7:].upper()}: do the pair thing"
+        raise AssertionError(module)
+
+    def run_arm(self, arm: str) -> dict:
+        with patch.object(exp001, "call_llm_traced", self.fake_call):
+            return generation_for_item(
+                self.item, self.cfg, "session", object(), arm=arm
+            )
+
+    def test_no_context_withholds_statement(self) -> None:
+        record = self.run_arm("no_context")
+        self.assertNotIn("STATEMENT_SENTINEL", self.prompts[0])
+        self.assertIn("withheld", self.prompts[0])
+        self.assertEqual(record["final_task"].splitlines()[0], "symptom 2")
+
+    def test_no_personalization_skips_selection_and_profile(self) -> None:
+        record = self.run_arm("no_personalization")
+        self.assertNotIn("selection", self.modules)
+        self.assertFalse(any("Pair profile" in prompt for prompt in self.prompts[1:]))
+        self.assertEqual(record["selection"], "candidate 1 (personalization ablated)")
+
+    def test_no_socialization_skips_social_calls(self) -> None:
+        record = self.run_arm("no_socialization")
+        self.assertFalse(any(module.startswith("social-") for module in self.modules))
+        self.assertEqual(record["final_task"], "symptom 2")
+        self.assertEqual(record["sections"], {})
 
 
 class AdmissionCacheTest(unittest.TestCase):

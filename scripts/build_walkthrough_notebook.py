@@ -139,6 +139,8 @@ files = [
     ("metrics.json", D / "metrics.json"),
     ("events.jsonl", D / "events.jsonl"),
 ]
+if (D / "ablations.json").is_file():
+    files.append(("ablations.json", D / "ablations.json"))
 print(pd.DataFrame(
     [(name, path.relative_to(ROOT).as_posix(), f"{path.stat().st_size / 1024:.0f} KiB")
      for name, path in files],
@@ -231,6 +233,25 @@ print(pd.DataFrame(
 print(f"judge parseable: chain {chain['judge_parseable']}/{chain['n_items']}, zero-shot {zero['judge_parseable']}/{zero['n_items']}")
 print("leakage chain:", chain.get("leakage", {}).get("chain"))
 print("leakage zero-shot:", chain.get("leakage", {}).get("zero_shot"))
+ablation_path = D / "ablations.json"
+if ablation_path.is_file():
+    ablations = json.loads(ablation_path.read_text(encoding="utf-8"))
+    arms = ["full"] + list(ablations["arms"])
+    rows = []
+    for dimension in chain["mean_by_dimension"]:
+        rows.append((
+            dimension,
+            *[
+                chain["mean_by_dimension"][dimension] if arm == "full"
+                else ablations["arms"][arm]["mean_by_dimension"][dimension]
+                for arm in arms
+            ],
+        ))
+    print(pd.DataFrame(rows, columns=["dimension"] + arms).to_string(index=False))
+    print("ablation leakage:", {
+        arm: data["leakage"] for arm, data in ablations["arms"].items()
+    })
+    show_figure("ablation_scores.png")
 print("Contoh tugas akhir, utuh:")
 print(generations["final_task"].iloc[0])
 show_figure("judge_scores.png")""",
