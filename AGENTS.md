@@ -12,7 +12,7 @@ Ini adaptasi struktural SocioMathLLM, bukan replikasi. Dipertahankan: tiga modul
 |---|---|
 | **Brief** — aturan UAS/Tugas 2, deadline, Lampiran 1 dan 2 | `knowledge/Tugas 2 dan UAS Kapita Selekta Sains Data Gasal 2026-2027.md` (PDF di folder yang sama bila tabel rusak) |
 | **Paper** — metode, data, klaim SocioMathLLM | `knowledge/SOCIOM~1.md` (PDF untuk notasi yang rusak saat ekstraksi) |
-| **Papers** — sebelum menulis related work atau mengklaim dukungan literatur | `papers/LITERATURE.md` (indeks dan batas), lalu `papers/md/<id>.md` untuk teks penuh |
+| **Papers** — sebelum menulis related work atau mengklaim dukungan literatur | `papers/SYNTHESIS.md` (klaim tetap dan batas), lalu `papers/LITERATURE.md` (akses dan sitasi), lalu `papers/md/<id>.md` untuk teks penuh |
 | **Format** — sebelum menulis atau memformat naskah | `../kapita-uts/AGENTS.md` bagian 6, 8 sampai 12 |
 | **Math** — persamaan dan daftar pustaka | `../kapita-tugas-review/AGENTS.md` bagian 4 sampai 7 |
 

@@ -1,6 +1,6 @@
 # Literature index
 
-Quick path for agents: read this file first, then open `md/<id>.md` for the part you need. Page markers `<!-- page N -->` let you cite `md/<id>.md, p. N`.
+Quick path for agents: read `SYNTHESIS.md` for what the corpus establishes, then use the tables here for citation status and file names. Open `md/<id>.md` for the original text; page markers `<!-- page N -->` let you cite `md/<id>.md, p. N`.
 
 Layout: `pdf/<id>.pdf` holds the local copy (gitignored) and `md/<id>.md` is `pdftotext -layout` output. Regenerate all Markdown with `uv run python papers/scripts/pdf_to_md.py`. Paywalled full text stays local; its Markdown is also gitignored. Corpus updated 2026-11-28.
 
@@ -19,17 +19,9 @@ Layout: `pdf/<id>.pdf` holds the local copy (gitignored) and `md/<id>.md` is `pd
 | 2025-wang-llm-judge-se | Wang et al. (2025) | PACMSE (ISSTA) | 10.1145/3728963 | LLM judges align with humans on code tasks (Pearson 81.32/68.51), beating ChrF++ |
 | 2025-crupi-llm-judge-code | Crupi et al. (2025) | IEEE TSE | 10.1109/TSE.2025.3586082 | LLM judges for code correctness and summaries; even the best model misjudges often |
 
-## Failure / gap evidence
+## Evidence map
 
-| Claim in our paper | Supported by | Limit |
-|---|---|---|
-| Student programs are often too broken for test-based checks | 2017-yi-itsp-repair, p. 1-2: 60% of programs fail more than half the tests; only ~30% repaired out of the box | Our 6/20 non-fail-to-pass items are consistent with this but are a pilot, not a rate estimate |
-| A valid debugging item needs a behavior change | 2024-jimenez-swebench, p. 2: instances must have at least one fail-to-pass test | SWE-bench requires gold-patch resolution; we only require buggy < correct pass count |
-| LLM-generated exercises need filtering | 2022-sarsa-exercise-generation, p. 1: majority novel and sensible, but oversight needed | Codex-era result, not DeepSeek; no human review in our run |
-| Prompt chaining is a designed artifact, not ad hoc text | 2023-beurer-kellner-lmql, p. 1: prompts plus control flow and output constraints | We do not use LMQL; the three calls are plain HTTP, so only the concept transfers |
-| Judge scores need a validity caveat | 2025-wang-llm-judge-se, p. 1; 2025-crupi-llm-judge-code, p. 1 | Our rubric has no published 1-5 anchors and one rater, so scores are ordinal only |
-| Social cues in debugging discourse are subtle | 2017-discourses-debugging-task, p. 1: high/low performers differed only in discrepancy and sadness words | 180 students, chat transcripts, no LLM; supports caution, not our rubric |
-| Debugging is hard to teach and under-specified | 2023-whalley-think-aloud-debugging, p. 1: no clear guidance on what to teach; 3-student case study | Qualitative n=3; use for framing only |
+The claim-to-source map, page references, contradictions, and evidence gaps live in `SYNTHESIS.md` sections 2-7. This file stays an access and citation index.
 
 ## Manuscript reference inventory
 

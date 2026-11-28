@@ -244,7 +244,7 @@ print("\\n".join(f"- {name}" for name in figures))""",
 
 CLOSING = """## 9. Cara membaca angka ini
 
-Angka di notebook menjawab pertanyaan sempit: apakah pipeline berjalan, apakah butir bisa diperiksa lewat eksekusi, dan apakah tugas akhir mendapat skor rubrik. Angka ini tidak menjawab apakah tugas meningkatkan belajar, apakah judge setara penilai manusia, atau apakah hasil berlaku di luar 20 butir. Tiga batas yang harus disebut saat mengutip angka: hanya 14 dari 20 butir valid, 20 butir dipilih dengan satu seed, dan skor judge berasal dari satu model pada temperature 0,7. Rincian batas ada di `docs/SCOPE.md` bagian 8, dan dukungan literatur untuk tiap klaim ada di `papers/LITERATURE.md`."""
+Angka di notebook menjawab pertanyaan sempit: apakah pipeline berjalan, apakah butir bisa diperiksa lewat eksekusi, dan apakah tugas akhir mendapat skor rubrik. Angka ini tidak menjawab apakah tugas meningkatkan belajar, apakah judge setara penilai manusia, atau apakah hasil berlaku di luar 20 butir. Tiga batas yang harus disebut saat mengutip angka: hanya 14 dari 20 butir valid, 20 butir dipilih dengan satu seed, dan skor judge berasal dari satu model pada temperature 0,7. Rincian batas ada di `docs/SCOPE.md` bagian 8, dan dukungan literatur untuk tiap klaim ada di `papers/SYNTHESIS.md`."""
 
 
 
