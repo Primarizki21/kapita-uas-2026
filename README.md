@@ -1,6 +1,6 @@
 # kapita-uas-2026
 
-Repositori UAS Kapita Selekta Sains Data Gasal 2026/2027, kelompok 9, topik 1. EXP-001 mengadaptasi kerangka SocioMathLLM untuk menghasilkan collaborative debugging tasks dari dataset ITSP: tiga modul prompt, judge empat kompetensi sosial, dan jejak audit tiap run. Angka makalah harus bisa ditelusur sampai artifact di `experiments/EXP-001/`.
+Repositori UAS Kapita Selekta Sains Data Gasal 2026/2027, kelompok 9, topik 1. EXP-001 mengadaptasi kerangka SocioMathLLM untuk menghasilkan collaborative debugging tasks dari dataset ITSP: tiga modul prompt, judge tujuh dimensi ber-anchor, satu arm zero-shot, dan jejak audit tiap run. Angka makalah harus bisa ditelusur sampai artifact di `experiments/EXP-001/`.
 
 ## Hubungan dengan SocioMathLLM
 
@@ -12,11 +12,11 @@ Studi ini mengadaptasi kerangka SocioMathLLM, bukan mereplikasikannya. Paper asl
 | Konteks | foto benda dan diagram | pernyataan soal, kode buggy, kode benar |
 | Profil | latar belakang siswa matematika | pasangan programmer dengan pengalaman berbeda |
 | Model | GPT-4o lewat API resmi | deepseek-v4.1-flash lewat gateway OpenCode |
-| Evaluasi | BLEU, METEOR, ROUGE-L, BLEURT, BERT, penilai manusia, LLM judge | kompilasi, test, dan LLM judge |
+| Evaluasi | BLEU, METEOR, ROUGE-L, BLEURT, BERT, penilai manusia, LLM judge | kompilasi, test, rubrik judge ber-anchor, dan satu arm zero-shot |
 
-Alasannya: metrik teks paper mengukur kesamaan dengan soal referensi, sedangkan kita tidak punya tugas referensi buatan manusia. Karena itu yang diukur adalah keberhasilan eksekusi kode dan skor rubrik. Dari 661 butir ITSP dipakai 20 dengan seed `20261123`; angka dari `run_id` `EXP-001-20261124T035513458240Z-f8283ecc` ada di `experiments/EXP-001/metrics.json`.
+Alasannya: metrik teks paper mengukur kesamaan dengan soal referensi, sedangkan kita tidak punya tugas referensi buatan manusia. Karena itu yang diukur adalah keberhasilan eksekusi kode dan skor rubrik. Dari 661 pasangan ITSP, 554 lolos definisi dataset (buggy kompilasi, correct lulus semua test); 20 dipilih dengan seed `20261123`. Angka dari run terakhir ada di `experiments/EXP-001/metrics.json`.
 
-Batas klaim: tidak ada kondisi zero-shot, panel penilai manusia, uji dengan mahasiswa, atau perhitungan tumpang tindih 20%. Makalah hanya boleh menyatakan adaptasi kerangka, bukan replikasi atau peningkatan terhadap paper. Detail di `docs/SCOPE.md` bagian 1, 2, dan 8.
+Batas klaim: hanya satu arm zero-shot tanpa ablasi modul, tidak ada panel penilai manusia, tidak ada uji dengan mahasiswa, dan batas tumpang tindih 20% belum dihitung. Makalah hanya boleh menyatakan adaptasi kerangka, bukan replikasi atau peningkatan terhadap paper. Detail di `docs/SCOPE.md` bagian 1, 2, dan 8.
 
 ## Requirements
 
@@ -57,12 +57,12 @@ uv run python src/exp001.py
 uv run python src/exp001_report.py
 ```
 
-`--prepare-only` menimpa `metrics.json` dengan `generation: null`, jadi jalankan sebelum full run. Karena temperature judge 0,7, angka judge dapat berubah pada run berikutnya. Selalu sebutkan `run_id` saat memakai angka di makalah.
+`--prepare-only` menimpa `metrics.json` dengan `generation: null`, jadi jalankan sebelum full run. Pool admission di-cache di `experiments/EXP-001/admission.json` dan dipakai ulang selama hash arsip dan versi `gcc` sama, sehingga sampel 20 butir tidak bergeser karena timeout. Karena temperature judge 0,7 dengan tiga sampel, angka judge dapat berubah pada run berikutnya. Selalu sebutkan `run_id` saat memakai angka di makalah.
 
 ## Artifact
 
-- Commit: `experiments/EXP-001/{config.yaml,metrics.json,events.jsonl,provenance.json,data-manifest.json}`, `experiments/LEDGER.md`, dan plot notebook.
-- Lokal, diabaikan git: `data/raw/`, `data/processed/`, dan `experiments/outputs/EXP-001/` berisi `run.log`, `errors.log`, prompt/response mentah, serta `figures/`.
+- Commit: `experiments/EXP-001/{config.yaml,admission.json,metrics.json,events.jsonl,provenance.json,data-manifest.json}`, `experiments/LEDGER.md`, dan plot notebook.
+- Lokal, diabaikan git: `data/raw/`, `data/processed/` (termasuk `items.jsonl`, `generations.jsonl`, `zero_shot.jsonl`), dan `experiments/outputs/EXP-001/` berisi `run.log`, `errors.log`, prompt/response mentah, serta `figures/`.
 
 ## Test dan notebook
 

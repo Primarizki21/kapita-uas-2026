@@ -47,8 +47,13 @@ REPORT = ROOT / "src" / "exp001_report.py"
 SNIPPETS = {
     "config": source_block(EXP001, "load_config"),
     "items": source_block(EXP001, "load_items"),
+    "admission": source_block(EXP001, "admitted_items"),
     "compile": source_block(EXP001, "execution_metrics"),
     "prompt": source_block(EXP001, "call_llm_traced"),
+    "generation": "\n\n".join(
+        source_block(EXP001, name)
+        for name in ("generation_for_item", "judge_prompt", "judge_task")
+    ),
     "trace": "\n\n".join(
         source_block(TRACE, name, method=True)
         for name in ("_next_attempt", "_write", "start")
@@ -57,12 +62,12 @@ SNIPPETS = {
     "report": source_block(REPORT, "main"),
 }
 
-INTRO = """Notebook ini menelusuri satu pertanyaan: apakah struktur prompt tiga modul SocioMathLLM dapat dipakai untuk menghasilkan tugas debugging C, dan apakah tugas itu bisa diperiksa dengan kompilasi, test, dan rubrik. Bagian 2 menjelaskan data mentah dan data turunan, bagian 3 memperlihatkan satu butir secara utuh, bagian 4 menjelaskan arti fail-to-pass, dan bagian 5 memperlihatkan tugas akhir beserta skor judge. Semua angka dibaca dari artifact run `EXP-001`, bukan dihitung ulang dari data mentah."""
+INTRO = """Notebook ini menelusuri satu pertanyaan: apakah struktur prompt tiga modul SocioMathLLM dapat dipakai untuk menghasilkan tugas debugging C, dan apakah tugas itu bisa diperiksa dengan kompilasi, test, dan rubrik. Bagian 2 menjelaskan data mentah dan data turunan, bagian 3 memperlihatkan satu butir secara utuh, bagian 4 menjelaskan arti fail-to-pass, bagian 5 memperlihatkan tugas akhir beserta skor judge dan pembanding zero-shot. Semua angka dibaca dari artifact run `EXP-001`, bukan dihitung ulang dari data mentah."""
 
 PAIRS = [
     (
         "1. Konteks dan pertanyaan",
-        "Studi ini menguji satu hal: apakah tiga modul prompt SocioMathLLM, yang semula menghasilkan soal cerita matematika, dapat menghasilkan tugas debugging C yang bisa diperiksa. Yang diukur ada tiga: program bisa dikompilasi dan diuji, tugas akhir memuat empat cue sosial, dan setiap langkah punya jejak. Konfigurasi di bawah mengikat data, seed, dan model; angka dari run lain tidak boleh dicampur.",
+        "Studi ini menguji satu hal: apakah tiga modul prompt SocioMathLLM, yang semula menghasilkan soal cerita matematika, dapat menghasilkan tugas debugging C yang bisa diperiksa. Yang diukur ada tiga: program bisa dikompilasi dan diuji, tugas akhir memuat empat cue sosial, dan setiap langkah punya jejak. Konfigurasi di bawah mengikat data, seed, model, dan rubrik judge; angka dari run lain tidak boleh dicampur.",
         "config",
         """import json
 from pathlib import Path
@@ -84,8 +89,12 @@ metrics = json.loads((D / "metrics.json").read_text(encoding="utf-8"))
 
 
 def show_figure(name: str) -> None:
+    path = FIG / name
+    if not path.is_file():
+        print(f"[skip] {name}: not generated")
+        return
     plt.figure(figsize=(10, 4))
-    plt.imshow(plt.imread(FIG / name))
+    plt.imshow(plt.imread(path))
     plt.axis("off")
     plt.show()
 
@@ -95,9 +104,12 @@ summary = pd.DataFrame(
         ("seed", cfg["seed"]),
         ("dataset", cfg["data"]["name"]),
         ("n_available", manifest["n_items_available"]),
+        ("n_admitted", manifest["n_items_admitted"]),
         ("n_selected", cfg["data"]["n_items"]),
         ("model", cfg["model"]["name"]),
-        ("temperature", cfg["model"]["temperature"]),
+        ("generation temperature", cfg["model"]["temperature"]),
+        ("judge temperature", cfg["judge"]["temperature"]),
+        ("judge samples", cfg["judge"]["samples"]),
         ("run_id", metrics["run_id"]),
     ],
     columns=["field", "value"],
@@ -106,8 +118,8 @@ print(summary.to_string(index=False))""",
     ),
     (
         "2. Data mentah dan data turunan",
-        "Data mentah adalah arsip ITSP (MIT, commit 0553f68). Isinya 661 program C dari kursus pengantar pemrograman: tiap butir punya pernyataan soal di `Main.c`, satu program `*_buggy.c`, satu program `*_correct.c` dari mahasiswa yang sama, dan pasangan test `in.<id>.<n>.txt` / `out.<id>.<n>.txt`. Pipeline membaca arsip tanpa mengubahnya, memilih 20 butir dengan seed `20261123`, lalu menulis data turunan dan hasil metode.\n\n| Artefak | Isi | Masuk git |\n|---|---|---|\n| `data/raw/ITSP-*.tar.gz` | arsip sumber, tidak diubah | tidak |\n| `data/processed/EXP-001/items.jsonl` | 20 butir: statement, buggy, correct, tests | tidak |\n| `data/processed/EXP-001/generations.jsonl` | 5 kandidat, pilihan, final_task, judge per butir | tidak |\n| `experiments/EXP-001/metrics.json` | ringkasan eksekusi dan judge | ya |\n| `experiments/EXP-001/events.jsonl` | jejak tiap panggilan dan butir | ya |\n| `experiments/outputs/EXP-001/` | prompt/response mentah, stderr gcc, figure | tidak |\n\nYang dihitung di bawah adalah ukuran berkas dan jumlah baris, supaya pembaca tahu isi apa yang sedang dibaca sebelum melihat angkanya.",
-        "",
+        "Data mentah adalah arsip ITSP (MIT, commit 0553f68). Isinya 661 program C dari kursus pengantar pemrograman: tiap butir punya pernyataan soal di `Main.c`, satu program `*_buggy.c`, satu program `*_correct.c` dari mahasiswa yang sama, dan pasangan test `in.<id>.<n>.txt` / `out.<id>.<n>.txt`. Pipeline membaca arsip tanpa mengubahnya, menyaring butir dengan definisi dataset ITSP (buggy harus kompilasi, correct harus lulus semua test), lalu memilih 20 butir dengan seed `20261123`.\n\n| Artefak | Isi | Masuk git |\n|---|---|---|\n| `data/raw/ITSP-*.tar.gz` | arsip sumber, tidak diubah | tidak |\n| `data/processed/EXP-001/items.jsonl` | 20 butir: statement, buggy, correct, tests | tidak |\n| `data/processed/EXP-001/generations.jsonl` | kandidat, pilihan, empat seksi sosial, tugas akhir, skor judge per butir | tidak |\n| `data/processed/EXP-001/zero_shot.jsonl` | tugas zero-shot dan skor judge | tidak |\n| `experiments/EXP-001/metrics.json` | ringkasan eksekusi dan judge | ya |\n| `experiments/EXP-001/events.jsonl` | jejak tiap panggilan dan butir | ya |\n| `experiments/outputs/EXP-001/` | prompt/response mentah, stderr gcc, figure | tidak |\n\nYang dihitung di bawah adalah ukuran berkas dan jumlah baris, supaya pembaca tahu isi apa yang sedang dibaca sebelum melihat angkanya.",
+        "admission",
         """def read_jsonl(path):
     return pd.DataFrame(
         [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -116,12 +128,14 @@ print(summary.to_string(index=False))""",
 
 items = read_jsonl(PROCESSED / "items.jsonl")
 generations = read_jsonl(PROCESSED / "generations.jsonl")
+zero_shot = read_jsonl(PROCESSED / "zero_shot.jsonl")
 archive = next((ROOT / "data" / "raw").glob("ITSP-*.tar.gz"))
 
 files = [
     ("arsip ITSP", archive),
     ("items.jsonl", PROCESSED / "items.jsonl"),
     ("generations.jsonl", PROCESSED / "generations.jsonl"),
+    ("zero_shot.jsonl", PROCESSED / "zero_shot.jsonl"),
     ("metrics.json", D / "metrics.json"),
     ("events.jsonl", D / "events.jsonl"),
 ]
@@ -130,7 +144,7 @@ print(pd.DataFrame(
      for name, path in files],
     columns=["artifact", "path", "size"],
 ).to_string(index=False))
-print(f"butir: {len(items)} | test per butir: {items['tests'].str.len().min()}-{items['tests'].str.len().max()} | generasi: {len(generations)}")""",
+print(f"butir: {len(items)} | test per butir: {items['tests'].str.len().min()}-{items['tests'].str.len().max()} | generasi: {len(generations)} | zero-shot: {len(zero_shot)}")""",
     ),
     (
         "3. Satu butir secara utuh",
@@ -148,8 +162,7 @@ def changed_lines(row):
 
 valid = {
     result["item_id"] for result in metrics["execution_per_item"]
-    if result["buggy"]["compiled"] and result["correct"]["compiled"]
-    and result["buggy"]["passed"] < result["correct"]["passed"]
+    if result["fail_to_pass_tests"] and not result["pass_to_fail_tests"]
 }
 candidates = items[items["item_id"].isin(valid)]
 row = candidates.loc[candidates.apply(changed_lines, axis=1).idxmin()]
@@ -169,28 +182,24 @@ print(expected)""",
     ),
     (
         "4. Kompilasi dan fail-to-pass",
-        "Fail-to-pass adalah syarat validitas butir, bukan skor. Sebuah butir dihitung fail-to-pass bila program buggy dan program benar sama-sama terkompilasi, dan program buggy lulus lebih sedikit test daripada program benar. Namanya berarti ada test yang gagal di versi buggy lalu lulus di versi benar. Tanpa perbedaan itu, butir tidak membuktikan apa pun tentang perbaikan.\n\n| buggy kompilasi | correct kompilasi | buggy lulus lebih sedikit | status |\n|---|---|---|---|\n| ya | ya | ya | fail-to-pass |\n| ya | ya | tidak | tidak dipakai |\n| tidak | ya atau tidak | tidak berlaku | tidak dipakai |\n| ya | tidak | tidak berlaku | tidak dipakai |\n\nDi run ini 14 dari 20 butir fail-to-pass (0,70). Enam sisanya dibagi tiga: tiga butir tidak terkompilasi di kedua versi, satu butir hanya versi benar yang gagal kompilasi, dua butir terkompilasi tetapi jumlah test yang lulus sama. Kegagalan kompilasi berasal dari header yang hilang (`stdlib.h` untuk `malloc`, `math.h` untuk `fabs`), yaitu kesalahan program mahasiswa, bukan kesalahan pipeline.",
+        "Fail-to-pass mengikuti aturan partial repair ITSP: semua test yang lulus di versi buggy harus tetap lulus di versi correct, dan minimal satu test yang gagal harus menjadi lulus. Butir juga hanya masuk pool bila versi buggy kompilasi dan versi correct lulus semua test. Pipeline menyaring pool lebih dulu, lalu memilih 20 butir; karena itu semua butir terpilih lolos fail-to-pass, dan angka yang bermakna adalah ukuran pool serta jumlah test yang berubah per butir.\n\n| Tahap | Aturan | Hasil |\n|---|---|---|\n| Pool | 661 pasangan ITSP | 661 |\n| Admission | buggy kompilasi dan correct lulus semua test | 554 |\n| Sampel | 20 butir dengan seed `20261123` | 20 |\n| Fail-to-pass | minimal satu test gagal lalu lulus, tanpa regresi | 20 dari 20 |\n\nKegagalan kompilasi tetap tercatat di `events.jsonl` untuk 107 butir yang tersaring, misalnya header `stdlib.h` atau `math.h` yang hilang. Butir itu tidak dinilai judge karena tidak memenuhi definisi dataset ITSP.",
         "compile",
         """rows = []
 for result in metrics["execution_per_item"]:
     buggy, correct = result["buggy"], result["correct"]
-    if buggy["compiled"] and correct["compiled"] and buggy["passed"] < correct["passed"]:
-        reason = "fail-to-pass"
-    elif not buggy["compiled"] and not correct["compiled"]:
-        reason = "dua versi tidak kompilasi"
-    elif not correct["compiled"]:
-        reason = "versi benar tidak kompilasi"
-    elif not buggy["compiled"]:
-        reason = "versi buggy tidak kompilasi"
-    else:
-        reason = "jumlah lulus sama"
+    status = "fail-to-pass" if result["fail_to_pass_tests"] and not result["pass_to_fail_tests"] else "tidak fail-to-pass"
     rows.append((
         result["item_id"],
         f'{buggy["passed"]}/{buggy["total"]}',
         f'{correct["passed"]}/{correct["total"]}',
-        reason,
+        len(result["fail_to_pass_tests"]),
+        len(result["pass_to_fail_tests"]),
+        status,
     ))
-print(pd.DataFrame(rows, columns=["item", "buggy lulus", "correct lulus", "status"]).to_string(index=False))
+print(pd.DataFrame(
+    rows,
+    columns=["item", "buggy lulus", "correct lulus", "test gagal-lalu-lulus", "regresi", "status"],
+).to_string(index=False))
 print()
 execution = pd.DataFrame(list(metrics["execution"].items()), columns=["metric", "value"])
 print(execution.to_string(index=False))
@@ -198,14 +207,28 @@ show_figure("pass_rate_per_item.png")""",
     ),
     (
         "5. Prompt dan judge",
-        "Tiga modul prompt berjalan berurutan untuk setiap butir. Contextualization menghasilkan lima kandidat tugas dari pernyataan soal dan kode buggy. Personalization memilih satu kandidat dengan alasan untuk profil pasangan. Socialization menulis ulang kandidat itu menjadi tugas akhir dengan empat bagian berlabel. Tidak ada fine-tuning; seluruh perilaku berasal dari teks prompt.\n\nJudge hanya membaca tugas akhir, bukan percakapan, lalu memberi skor 1 sampai 5 pada empat dimensi: collaboration (menemukan cacat bersama), cooperation (pembagian peran driver dan navigator), negotiation (berbeda pendapat soal penyebab lalu sepakat), ideas_sharing (menjelaskan dan membela hipotesis). Skala 1-5 tidak punya anchor tertulis, jadi perlakukan sebagai ordinal dan terikat model. Rerata di bawah adalah rerata 20 tugas dari satu run, bukan penilaian mahasiswa.",
-        "prompt",
-        """judge = pd.DataFrame(
-    list(metrics["generation"]["mean_by_dimension"].items()),
-    columns=["dimension", "mean_score"],
-)
-print(judge.to_string(index=False))
-print(f"judge_parseable: {metrics['generation']['judge_parseable']}/{metrics['generation']['n_items']}")
+        "Tiga modul prompt berjalan berurutan untuk setiap butir. Contextualization menghasilkan lima kandidat tugas dari pernyataan soal dan kode buggy. Personalization memakai profil per butir (lab, jumlah test, panjang kode) dan menilai kandidat dengan empat kriteria paper: answerability, structure and clarity, dukungan beberapa strategi solusi, dan kesesuaian dengan profil. Socialization menjalankan empat prompt terpisah, satu per kompetensi, masing-masing dengan definisi dari rubrik dan dua contoh hint. Tidak ada fine-tuning; seluruh perilaku berasal dari teks prompt.\n\nJudge hanya membaca tugas akhir, bukan percakapan. Tujuh dimensi diberi anchor 1, 3, dan 5: authenticity, clarity, profile_fit, collaboration, cooperation, negotiation, ideas_sharing. Setiap tugas dinilai tiga kali pada temperature 0,7, lalu dilaporkan rerata dan simpangan baku dalam butir. Kondisi zero-shot memakai satu prompt tanpa modul dan dinilai dengan rubrik yang sama, sehingga selisih rerata adalah perbandingan yang bisa diperiksa, bukan klaim belajar.",
+        "generation",
+        """for name, spec in cfg["judge"]["rubric"].items():
+    print(f"- {name}: {spec['definition']}")
+    print(f"    1 = {spec['low']}")
+    print(f"    3 = {spec['mid']}")
+    print(f"    5 = {spec['high']}")
+print()
+chain = metrics["generation"]
+zero = chain["zero_shot"]
+rows = []
+for dimension in chain["mean_by_dimension"]:
+    rows.append((
+        dimension,
+        chain["mean_by_dimension"][dimension],
+        chain["mean_within_item_sd"][dimension],
+        zero["mean_by_dimension"][dimension],
+    ))
+print(pd.DataFrame(
+    rows, columns=["dimension", "chain mean", "chain SD", "zero-shot mean"],
+).to_string(index=False))
+print(f"judge parseable: chain {chain['judge_parseable']}/{chain['n_items']}, zero-shot {zero['judge_parseable']}/{zero['n_items']}")
 print("Contoh tugas akhir, utuh:")
 print(generations["final_task"].iloc[0])
 show_figure("judge_scores.png")""",
@@ -244,7 +267,7 @@ print("\\n".join(f"- {name}" for name in figures))""",
 
 CLOSING = """## 9. Cara membaca angka ini
 
-Angka di notebook menjawab pertanyaan sempit: apakah pipeline berjalan, apakah butir bisa diperiksa lewat eksekusi, dan apakah tugas akhir mendapat skor rubrik. Angka ini tidak menjawab apakah tugas meningkatkan belajar, apakah judge setara penilai manusia, atau apakah hasil berlaku di luar 20 butir. Tiga batas yang harus disebut saat mengutip angka: hanya 14 dari 20 butir valid, 20 butir dipilih dengan satu seed, dan skor judge berasal dari satu model pada temperature 0,7. Rincian batas ada di `docs/SCOPE.md` bagian 8, dan dukungan literatur untuk tiap klaim ada di `papers/SYNTHESIS.md`."""
+Angka di notebook menjawab pertanyaan sempit: apakah pipeline berjalan, apakah butir bisa diperiksa lewat eksekusi, dan apakah tugas akhir mendapat skor rubrik. Angka ini tidak menjawab apakah tugas meningkatkan belajar, apakah judge setara penilai manusia, atau apakah hasil berlaku di luar 20 butir. Tiga batas yang harus disebut saat mengutip angka: 20 butir dipilih dengan satu seed dari pool yang lolos definisi ITSP, skor judge berasal dari satu model dengan tiga sampel pada temperature 0,7 sehingga rerata dan simpangan baku terikat `run_id`, dan yang dinilai adalah teks tugas, bukan perilaku pasangan. Rincian batas ada di `docs/SCOPE.md` bagian 8, dan dukungan literatur untuk tiap klaim ada di `papers/SYNTHESIS.md`."""
 
 
 

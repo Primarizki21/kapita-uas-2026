@@ -54,17 +54,28 @@ def plot_pass_rates(metrics: dict) -> None:
 
 
 def plot_judge(metrics: dict) -> None:
-    means = ((metrics.get("generation") or {}).get("mean_by_dimension")) or {}
+    generation = metrics.get("generation") or {}
+    means = generation.get("mean_by_dimension") or {}
+    zero_shot = (generation.get("zero_shot") or {}).get("mean_by_dimension") or {}
     if not means or all(value is None for value in means.values()):
         print("[skip] judge scores: full run not recorded")
         return
     config = yaml.safe_load((EXP_DIR / "config.yaml").read_text(encoding="utf-8"))
     scale = config["judge"]["scale_max"]
-    fig, ax = plt.subplots(figsize=(7, 3.5))
-    ax.bar(list(means), [means[d] for d in means])
+    dimensions = list(means)
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    width = 0.38
+    positions = range(len(dimensions))
+    ax.bar([p - width / 2 for p in positions], [means[d] for d in dimensions],
+           width=width, label="SocioMathLLM chain")
+    if zero_shot and all(value is not None for value in zero_shot.values()):
+        ax.bar([p + width / 2 for p in positions], [zero_shot[d] for d in dimensions],
+               width=width, label="zero-shot", hatch="//", edgecolor="black")
+    ax.set_xticks(list(positions), dimensions, rotation=20, ha="right")
     ax.set_ylim(0, scale)
     ax.set_ylabel(f"mean score (1-{scale})")
     ax.set_title("EXP-001 judge scores")
+    ax.legend()
     fig.tight_layout()
     fig.savefig(OUT_DIR / "judge_scores.png", dpi=150)
     plt.close(fig)

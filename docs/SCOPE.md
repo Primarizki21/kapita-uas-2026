@@ -40,11 +40,12 @@ Tidak ada dataset publik yang menggabungkan kode buggy, dialog debugging antar o
 
 ## 4. Struktur analisis
 
-1. **Contextualization**: ekstrak pernyataan soal dari `Main.c`, kode buggy, kode benar, dan id praktikum sebagai proxy kesulitan. Hasilnya dipakai untuk membangkitkan lima kandidate tugas debugging.
-2. **Personalization**: profil pasangan berisi pengalaman pemrograman, kebiasaan peran driver/navigator, dan riwayat debugging hipotetis. CoT memilih satu kandidate.
-3. **Socialization**: empat prompt kompetensi + few-shot cue dialog debugging, menghasilkan tugas akhir yang meminta pasangan mendiskusikan dan memperbaiki bug.
+1. **Contextualization**: ekstrak pernyataan soal dari `Main.c`, kode buggy, kode benar, dan id praktikum sebagai proxy kesulitan. Hasilnya dipakai untuk membangkitkan lima kandidat tugas debugging.
+2. **Personalization**: profil pasangan dibangun dari properti butir (indeks lab, jumlah test, panjang kode) dan memuat perbedaan pengalaman C serta kesabaran membaca trace. Model menilai kelima kandidat langkah demi langkah atas answerability, structure and clarity, dukungan beberapa strategi solusi, dan kesesuaian dengan profil, lalu memilih satu.
+3. **Socialization**: empat prompt terpisah, satu per kompetensi, masing-masing dengan definisi dari rubrik dan dua contoh hint. Keluarannya empat bagian berlabel pada satu tugas akhir yang meminta pasangan mendiskusikan dan memperbaiki bug.
+4. **Evaluation**: admission ITSP (buggy kompilasi, correct lulus semua test), pencatatan transisi per test untuk fail-to-pass, judge tujuh dimensi dengan anchor 1/3/5 dan tiga sampel, serta satu kondisi zero-shot.
 
-Eksekusi: `gcc` tersedia; kode buggy dan benar dikompilasi sebagai pemeriksaan validitas. Angka metrik ditulis ke `experiments/EXP-001/` beserta salinan config dan hash data.
+Eksekusi: `gcc` tersedia; kode buggy dan benar dikompilasi dan dijalankan sebagai pemeriksaan validitas. Keputusan admission di-cache di `experiments/EXP-001/admission.json` agar pool tidak berubah karena timeout. Angka metrik ditulis ke `experiments/EXP-001/` beserta salinan config dan hash data.
 
 ## 5. Pembagian kerja
 
@@ -76,9 +77,9 @@ uv run python src/exp001.py
 
 Skrip memuat `.env` dari root repo otomatis tanpa menimpa variabel yang sudah ada di environment. Alternatif tanpa berkas: `OPENCODE_API_KEY=<kunci-anda> uv run python src/exp001.py`.
 
-Mode `--prepare-only` memverifikasi hash arsip, membangun 20 butir dari 661 butir ITSP dengan seed `20261123`, mengompilasi kode, dan menulis metrik eksekusi tanpa jaringan. Mode penuh menambah tiga modul prompt dan LLM judge melalui gateway OpenCode; kunci tidak boleh ditulis di repo.
+Mode `--prepare-only` memverifikasi hash arsip, menerapkan definisi dataset ITSP (kode buggy harus kompilasi dan kode correct harus lulus semua test), memilih 20 butir dari pool yang lolos dengan seed `20261123`, mengompilasi kode, dan menulis metrik eksekusi tanpa jaringan. Mode penuh menambah tiga modul prompt dengan empat panggilan sosial terpisah, tiga sampel judge, dan satu kondisi zero-shot melalui gateway OpenCode; kunci tidak boleh ditulis di repo.
 
-Status verifikasi 2026-11-24: full run berhasil dengan run_id `EXP-001-20261124T035513458240Z-f8283ecc`, attempt 3, model `deepseek-v4.1-flash` melalui endpoint Go OpenCode, thinking dinonaktifkan, 20 dari 20 penilaian judge terbaca. Metrik: 17 dari 20 kode buggy dan 16 dari 20 kode benar terkompilasi, 14 butir fail-to-pass (0,70). Rerata skor judge: collaboration 4,15; cooperation 4,00; negotiation 3,55; ideas sharing 4,20. Angka ada di `experiments/EXP-001/metrics.json`, provenance di `experiments/EXP-001/provenance.json`, dan jejak generasi lokal di `experiments/outputs/EXP-001/`. Karena temperature 0,7, angka judge dapat berubah pada run berikutnya; versi makalah harus memakai angka dari run_id ini.
+Status verifikasi 2026-11-28: full run berhasil dengan run_id `EXP-001-20261128T003729382206Z-d99bbfc6`, attempt 1, config hash `d99bbfc6...`, model `deepseek-v4.1-flash` melalui endpoint Go OpenCode, thinking dinonaktifkan. Generasi memakai temperature 1,0; judge memakai temperature 0,7 dengan tiga sampel. Admission: 611 kode buggy dan 612 kode correct terkompilasi, 562 correct lulus semua test, 554 pasangan lolos; 20 butir dipilih dan semuanya fail-to-pass tanpa regresi. Judge terbaca untuk 20 dari 20 tugas pada rantai dan 20 dari 20 pada zero-shot. Rerata rantai: authenticity 5,00; clarity 4,93; profile_fit 5,00; collaboration 5,00; cooperation 5,00; negotiation 4,92; ideas sharing 5,00, dengan SD dalam butir 0,00 sampai 0,09. Rerata zero-shot: 4,95; 4,85; 5,00; 4,57; 4,90; 3,20; 4,68, dengan SD 0,00 sampai 0,24. Skor rantai mendekati batas atas karena keluarannya memuat empat bagian berlabel yang cocok dengan rubrik; angka ini bukan ukuran kualitas mutlak dan tidak lepas dari length bias. Angka ada di `experiments/EXP-001/metrics.json`, cache admission di `experiments/EXP-001/admission.json`, provenance di `experiments/EXP-001/provenance.json`, dan jejak generasi lokal di `experiments/outputs/EXP-001/`. Versi makalah harus memakai angka dari run_id ini.
 
 ## 8. Batasan yang disetujui
 
@@ -87,17 +88,18 @@ Bagian ini menjaga klaim makalah tetap berada dalam ruang yang bisa dibuktikan. 
 ### 8.1 Referensi dan metrik
 
 - Tidak ada reference task berupa tugas debugging kolaboratif buatan manusia. Yang tersedia adalah pasangan kode buggy dan benar beserta test di `data/processed/EXP-001/items.jsonl`, bukan teks tujuan generasi. Metrik BLEU, METEOR, ROUGE-L, BLEURT, dan BERT tidak dipakai karena tidak ada pasangan teks referensi untuk dibandingkan. Metrik otomatis paper mengukur kesamaan soal hasil dengan soal referensi, sedangkan metrik kita hanya mengukur keberhasilan eksekusi dan skor rubrik.
-- Tidak ada kondisi zero-shot. Percobaan hanya menjalankan satu pipeline terstruktur, sehingga tidak boleh ada klaim peningkatan terhadap baseline. Paper membandingkan metodenya dengan zero-shot (`knowledge/SOCIOM~1.md`, Hal. 276-278).
-- Tidak ada panel penilai manusia, tidak ada validasi rubrik oleh instruktur, dan tidak ada ICC. Rubrik empat kompetensi diadaptasi dari paper tanpa kalibrasi serupa. Skor judge berasal dari satu model pada temperature 0,7, sehingga angka terikat pada `run_id` dan dapat berubah pada run berikutnya (`experiments/EXP-001/metrics.json`, `experiments/EXP-001/provenance.json`).
+- Ada satu kondisi zero-shot: satu prompt tanpa modul, dinilai dengan rubrik yang sama. Perbandingan bersifat deskriptif untuk run ini; tidak boleh diklaim sebagai generalisasi atau sebagai isolasi kontribusi tiap modul karena tidak ada ablasi per modul. Paper membandingkan metodenya dengan zero-shot (`knowledge/SOCIOM~1.md`, Hal. 276-278).
+- Tidak ada panel penilai manusia, tidak ada validasi rubrik oleh instruktur, dan tidak ada ICC. Rubrik tujuh dimensi diadaptasi dari paper tanpa kalibrasi serupa: authenticity, clarity, profile_fit, dan empat kompetensi sosial, masing-masing dengan anchor 1/3/5. Skor judge adalah rerata tiga sampel pada temperature 0,7 dan dilaporkan bersama simpangan baku dalam butir, sehingga angka terikat pada `run_id` dan dapat berubah pada run berikutnya (`experiments/EXP-001/metrics.json`, `experiments/EXP-001/provenance.json`).
 - Judge menilai teks tugas, bukan perilaku pasangan saat debugging dan bukan hasil belajar. Tidak ada uji dengan mahasiswa atau quasi-experiment.
+- Perbandingan zero-shot tidak bersih dari bias panjang: keluaran rantai memuat empat bagian berlabel sehingga lebih panjang, dan judge dilaporkan punya length bias [ref19, pp. 3, 13-14]. Selisih rerata hanya deskriptif.
 
 ### 8.2 Data dan konstruk
 
-- Hanya 20 dari 661 butir ITSP yang dipakai dengan seed `20261123`. Ini skala pilot, bukan dasar generalisasi statistik (`experiments/EXP-001/config.yaml`).
+- Hanya 20 dari 554 butir yang lolos definisi ITSP yang dipakai, dipilih dengan seed `20261123`. Ini skala pilot, bukan dasar generalisasi statistik (`experiments/EXP-001/config.yaml`).
 - Artefaknya adalah program C, bukan mathematical word problem. Kontekstualisasi memakai pernyataan teks, bukan gambar dan diagram seperti modul multimodal paper.
-- Profil pasangan bersifat hipotetis. Tidak ada dialog debugging sungguhan maupun label sosial pada data; empat kompetensi diwujudkan sebagai cue pada prompt dan dinyatakan sebagai limitasi sejak ADR 0001.
+- Profil pasangan dibangun dari properti butir (indeks lab, jumlah test, panjang kode) tetapi tetap hipotetis. Tidak ada dialog debugging sungguhan maupun label sosial pada data; empat kompetensi diwujudkan sebagai cue pada prompt dan dinyatakan sebagai limitasi sejak ADR 0001.
 - Kesulitan hanya proxy berupa id praktikum. Kode rujukan hanya diverifikasi dengan test contoh yang tertanam di butir, tanpa hidden test, sehingga lulus test belum membuktikan kebenaran semantik.
-- Dari 20 butir, 17 kode buggy dan 16 kode benar terkompilasi, serta 14 butir memenuhi fail-to-pass. Enam butir tidak lolos kriteria validitas ketat tersebut (`experiments/EXP-001/metrics.json`).
+- Dari 661 pasangan, 611 kode buggy dan 612 kode correct terkompilasi, 562 correct lulus semua test, dan 554 pasangan lolos admission. Dua puluh butir terpilih semuanya fail-to-pass tanpa regresi (`experiments/EXP-001/metrics.json`).
 
 ### 8.3 Pipeline dan reproduksi
 

@@ -4,6 +4,13 @@
 Two modes:
   --prepare-only  verify data and compute execution metrics, no network, no API key
   (default)       run the three prompt modules plus the LLM judge
+
+The chain follows SocioMathLLM (ref01): five candidates, a step-by-step
+personalization pass, and four separate socialization prompts (p. 5-6). The
+judge is instructed with explicit criteria and anchors, repeated three times,
+as the paper repeats each prompt three times for consistency (p. 6-7). Program
+validity is measured by the execution gate, not by the judge, because LLM
+judges frequently misjudge code correctness (2025-crupi-llm-judge-code, p. 1).
 """
 from __future__ import annotations
 
@@ -16,10 +23,13 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import mean, pstdev
 
 import yaml
 from importlib.metadata import PackageNotFoundError, version
@@ -154,20 +164,37 @@ def compile_and_run(
             "compile_failed", variant=variant, error_class="CompileError",
             returncode=cp.returncode, output_ref=reference,
         )
-        return {"compiled": False, "passed": 0, "total": len(tests)}
-    passed = 0
+        return {"compiled": False, "passed": 0, "total": len(tests),
+                "outcomes": [False] * len(tests)}
+    outcomes = []
     for stdin, expected in tests:
         try:
             run = subprocess.run(
                 [str(binary)], input=stdin.encode(), capture_output=True,
                 timeout=cfg["evaluation"]["run_timeout_s"],
             )
-            if run.returncode == 0 and normalized(run.stdout.decode(errors="replace")) == normalized(expected):
-                passed += 1
+            outcomes.append(
+                run.returncode == 0
+                and normalized(run.stdout.decode(errors="replace")) == normalized(expected)
+            )
         except subprocess.TimeoutExpired:
             trace.event("run_timeout", variant=variant, error_class="TimeoutExpired")
-            continue
-    return {"compiled": True, "passed": passed, "total": len(tests)}
+            outcomes.append(False)
+    return {"compiled": True, "passed": sum(outcomes), "total": len(tests),
+            "outcomes": outcomes}
+
+
+def transitions(buggy: dict, correct: dict) -> tuple[list[int], list[int]]:
+    """Test indices that move fail-to-pass and pass-to-fail (ITSP partial repair)."""
+    fail_to_pass = [
+        i for i, (before, after) in enumerate(zip(buggy["outcomes"], correct["outcomes"]))
+        if not before and after
+    ]
+    pass_to_fail = [
+        i for i, (before, after) in enumerate(zip(buggy["outcomes"], correct["outcomes"]))
+        if before and not after
+    ]
+    return fail_to_pass, pass_to_fail
 
 
 def execution_metrics(items: list[dict], cfg: dict, trace: RunLog) -> tuple[list[dict], dict]:
@@ -183,6 +210,7 @@ def execution_metrics(items: list[dict], cfg: dict, trace: RunLog) -> tuple[list
                 correct = compile_and_run(
                     item["correct_code"], item["tests"], work, cfg, trace, "correct", item_id
                 )
+                fail_to_pass, pass_to_fail = transitions(buggy, correct)
                 for variant, result in (("buggy", buggy), ("correct", correct)):
                     trace.event(
                         "item_executed", variant=variant, compiled=result["compiled"],
@@ -192,14 +220,18 @@ def execution_metrics(items: list[dict], cfg: dict, trace: RunLog) -> tuple[list
                     "item_compiled",
                     buggy_compiled=buggy["compiled"], correct_compiled=correct["compiled"],
                     buggy_passed=buggy["passed"], correct_passed=correct["passed"],
-                    total=buggy["total"],
+                    total=buggy["total"], fail_to_pass_tests=len(fail_to_pass),
+                    pass_to_fail_tests=len(pass_to_fail),
                 )
-            results.append({"item_id": item_id, "buggy": buggy, "correct": correct})
+            results.append({
+                "item_id": item_id, "buggy": buggy, "correct": correct,
+                "fail_to_pass_tests": fail_to_pass,
+                "pass_to_fail_tests": pass_to_fail,
+            })
     n = len(results)
     fail_to_pass = sum(
         1 for r in results
-        if r["buggy"]["compiled"] and r["correct"]["compiled"]
-        and r["buggy"]["passed"] < r["correct"]["passed"]
+        if r["fail_to_pass_tests"] and not r["pass_to_fail_tests"]
     )
     return results, {
         "n_items": n,
@@ -207,10 +239,80 @@ def execution_metrics(items: list[dict], cfg: dict, trace: RunLog) -> tuple[list
         "correct_compiled": sum(r["correct"]["compiled"] for r in results),
         "fail_to_pass_items": fail_to_pass,
         "fail_to_pass_rate": round(fail_to_pass / n, 4) if n else 0.0,
+        "regression_items": sum(1 for r in results if r["pass_to_fail_tests"]),
+        "items_failing_half_tests": sum(
+            1 for r in results if r["buggy"]["passed"] * 2 < r["buggy"]["total"]
+        ),
     }
 
 
-def call_llm(cfg: dict, messages: list[dict], session: str) -> str:
+def admitted_items(items: list[dict], cfg: dict, trace: RunLog) -> tuple[list[dict], dict]:
+    """Keep only pairs that satisfy ITSP's dataset definition.
+
+    ITSP excludes a buggy submission that fails to compile and defines the
+    correct version as the one passing every bundled test
+    (2017-yi-itsp-repair, p. 3). Running tests on the correct version here also
+    implements the readiness check of 2022-sarsa-exercise-generation, p. 8.
+
+    The decision is cached in experiments/<id>/admission.json because a
+    borderline program can time out under load, which would change the pool
+    and therefore the sampled items between two runs of the same seed.
+    """
+    manifest_path = ROOT / "experiments" / cfg["experiment"] / "admission.json"
+    key = f"{cfg['data']['sha256']}:{gcc_version(cfg)}"
+    if manifest_path.is_file():
+        cached = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if cached.get("key") == key:
+            admitted_ids = set(cached["item_ids"])
+            admitted = [item for item in items if item["item_id"] in admitted_ids]
+            trace.event(
+                "admission_cached", key=key, admitted=len(admitted),
+                n_candidates=len(items),
+            )
+            return admitted, cached["counts"]
+
+    admitted = []
+    counts = {
+        "n_candidates": len(items),
+        "buggy_compile": 0,
+        "correct_compile": 0,
+        "correct_all_tests": 0,
+        "admitted": 0,
+    }
+    with tempfile.TemporaryDirectory() as td:
+        work = Path(td)
+        for item in items:
+            item_id = item["item_id"]
+            with trace.item(item_id):
+                buggy = compile_and_run(
+                    item["buggy_code"], [], work, cfg, trace, "buggy", item_id
+                )
+                correct = compile_and_run(
+                    item["correct_code"], item["tests"], work, cfg, trace, "correct", item_id
+                )
+                counts["buggy_compile"] += buggy["compiled"]
+                counts["correct_compile"] += correct["compiled"]
+                complete = correct["compiled"] and correct["passed"] == correct["total"]
+                counts["correct_all_tests"] += complete
+                keep = buggy["compiled"] and complete
+                trace.event(
+                    "item_admitted", admitted=keep, buggy_compiled=buggy["compiled"],
+                    correct_compiled=correct["compiled"],
+                    correct_passed=correct["passed"], total=correct["total"],
+                )
+            if keep:
+                admitted.append(item)
+    counts["admitted"] = len(admitted)
+    manifest_path.write_text(json.dumps({
+        "key": key,
+        "counts": counts,
+        "item_ids": [item["item_id"] for item in admitted],
+    }, indent=2) + "\n", encoding="utf-8")
+    trace.event("admission_summary", **counts)
+    return admitted, counts
+
+
+def call_llm(cfg: dict, messages: list[dict], session: str, *, temperature: float | None = None) -> str:
     key = os.environ.get(cfg["model"]["api_key_env"])
     if not key:
         raise SystemExit(
@@ -221,9 +323,12 @@ def call_llm(cfg: dict, messages: list[dict], session: str) -> str:
     payload = {
         "model": cfg["model"]["name"],
         "messages": messages,
-        "temperature": cfg["model"]["temperature"],
+        "temperature": cfg["model"]["temperature"] if temperature is None else temperature,
         "max_tokens": cfg["model"]["max_tokens"],
     }
+    for key_name in ("top_p", "frequency_penalty", "presence_penalty"):
+        if key_name in cfg["model"]:
+            payload[key_name] = cfg["model"][key_name]
     if cfg["model"].get("thinking"):
         payload["thinking"] = {"type": cfg["model"]["thinking"]}
     req = urllib.request.Request(
@@ -235,20 +340,27 @@ def call_llm(cfg: dict, messages: list[dict], session: str) -> str:
             cfg["model"]["session_header"]: session,
         },
     )
-    with urllib.request.urlopen(req, timeout=cfg["model"]["timeout_s"]) as resp:
-        body = json.loads(resp.read().decode())
-    return body["choices"][0]["message"]["content"]
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=cfg["model"]["timeout_s"]) as resp:
+                body = json.loads(resp.read().decode())
+            return body["choices"][0]["message"]["content"]
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 def call_llm_traced(
     cfg: dict, messages: list[dict], session: str,
-    trace: RunLog, module: str,
+    trace: RunLog, module: str, *, temperature: float | None = None,
 ) -> str:
     prompt = messages[0]["content"]
     prompt_ref = trace.artifact(f"prompt-{module}-{sha256_text(prompt)[:12]}.txt", prompt)
     began = monotonic()
     try:
-        response = call_llm(cfg, messages, session)
+        response = call_llm(cfg, messages, session, temperature=temperature)
     except Exception as exc:
         trace.event(
             "item_prompted", module=module, status="failed",
@@ -272,10 +384,123 @@ def role(content: str) -> dict:
     return {"role": "user", "content": content}
 
 
+SOCIAL_HINTS = {
+    "collaboration": (
+        "Before editing, each partner names the test output they trust and why.",
+        "Point to the first line or variable where the observed value differs from the expected value.",
+    ),
+    "cooperation": (
+        "One partner runs the failing test and reads the output aloud while the other traces the variables, then swap.",
+        "Agree who edits first and who checks the next run, and say when the roles rotate.",
+    ),
+    "negotiation": (
+        "When you disagree, each of you writes one line of evidence from the compiler or the trace.",
+        "Choose the explanation that fits both observations and state why the other one fails.",
+    ),
+    "ideas_sharing": (
+        "State your hypothesis in one sentence, then quote the exact line or output that supports it.",
+        "Ask your partner to restate the hypothesis before either of you changes the code.",
+    ),
+}
+
+CANDIDATE_RE = re.compile(
+    r"CANDIDATE\s+(\d+)\s*:\s*\**\s*(.*?)(?=CANDIDATE\s+\d+\s*:\s*\**\s*|$)",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def parse_candidates(text: str) -> dict[int, str]:
+    return {
+        int(number): body.strip().strip("*").strip()
+        for number, body in CANDIDATE_RE.findall(text)
+    }
+
+
+def parse_selection(text: str) -> int | None:
+    match = re.search(r"SELECTED\s*:\s*\**\s*(\d+)", text, re.IGNORECASE)
+    return int(match.group(1)) if match else None
+
+
+def parse_scores(text: str, dimensions: list[str]) -> dict[str, int]:
+    scores = {}
+    for dimension in dimensions:
+        match = re.search(
+            rf"\b{re.escape(dimension)}\b\s*\**\s*[:\-]\s*\**\s*([1-5])",
+            text, re.IGNORECASE,
+        )
+        if match:
+            scores[dimension] = int(match.group(1))
+    return scores
+
+
+def pair_profile(item: dict) -> str:
+    """Item-bound profile: the paper conditions personalization on a group profile (ref01, p. 5)."""
+    return (
+        f"Pair profile for this item: lab {item['difficulty_proxy']} "
+        f"(the course's weekly difficulty index), {len(item['tests'])} bundled tests, "
+        f"{len(item['buggy_code'].splitlines())} lines of buggy C.\n"
+        "Student A: more C practice, reads gcc diagnostics without help, low patience for long traces.\n"
+        "Student B: less C practice, needs the compiler message quoted before acting, higher persistence."
+    )
+
+
+def judge_prompt(cfg: dict, task: str, profile: str) -> str:
+    rows = []
+    for name, spec in cfg["judge"]["rubric"].items():
+        rows.append(
+            f"- {name}: {spec['definition']}\n"
+            f"  1 = {spec['low']}\n  3 = {spec['mid']}\n  5 = {spec['high']}"
+        )
+    return (
+        "You are scoring one generated collaborative debugging task for introductory C students.\n"
+        f"Pair profile:\n{profile}\n\nTask:\n{task}\n\n"
+        "Score each dimension on an integer 1-5 scale using these anchors:\n"
+        + "\n".join(rows)
+        + "\nReply with one line per dimension in the form 'name: score'.\n"
+    )
+
+
+def judge_task(
+    cfg: dict, task: str, profile: str, session: str, trace: RunLog, tag: str
+) -> dict:
+    dimensions = list(cfg["judge"]["rubric"])
+    prompt = judge_prompt(cfg, task, profile)
+    raws, samples = [], []
+    for index in range(int(cfg["judge"]["samples"])):
+        raw = call_llm_traced(
+            cfg, [role(prompt)], session, trace, f"{tag}-judge-{index + 1}",
+            temperature=cfg["judge"]["temperature"],
+        )
+        scores = parse_scores(raw, dimensions)
+        raws.append(raw)
+        samples.append(scores)
+        trace.event(
+            "judge_parse", tag=tag, sample=index + 1,
+            parse_ok=len(scores) == len(dimensions),
+            parsed=len(scores), expected=len(dimensions),
+        )
+    parse_ok = all(len(scores) == len(dimensions) for scores in samples)
+    if not parse_ok:
+        return {"judge_raw": raws, "judge_scores": {}, "judge_sd": {},
+                "judge_parse_ok": False}
+    return {
+        "judge_raw": raws,
+        "judge_scores": {
+            dimension: round(mean(s[dimension] for s in samples), 3)
+            for dimension in dimensions
+        },
+        "judge_sd": {
+            dimension: round(pstdev(s[dimension] for s in samples), 3)
+            for dimension in dimensions
+        },
+        "judge_parse_ok": True,
+    }
+
+
 def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> dict:
     statement = item["statement"]
     buggy = item["buggy_code"]
-    dims = cfg["judge"]["dimensions"]
+    profile = pair_profile(item)
 
     context_prompt = (
         "You are designing a debugging exercise for introductory C programmers.\n"
@@ -283,57 +508,110 @@ def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> d
         "Produce five distinct candidate debugging tasks. Use exactly five blocks starting "
         "with 'CANDIDATE 1:' through 'CANDIDATE 5:'. Each block states what the partner must find and fix.\n"
     )
-    candidates = call_llm_traced(cfg, [role(context_prompt)], session, trace, "candidates")
+    candidates, blocks = "", {}
+    for attempt in range(2):
+        candidates = call_llm_traced(cfg, [role(context_prompt)], session, trace, "candidates")
+        blocks = parse_candidates(candidates)
+        if len(blocks) == 5:
+            break
+        trace.event(
+            "candidates_parse_failed", attempt=attempt + 1,
+            error_class="CandidateParseError", found=len(blocks), expected=5,
+        )
+    if len(blocks) != 5:
+        return {"item_id": item["item_id"], "candidates": candidates, "selection": "",
+                "final_task": "", "judge_raw": [], "judge_scores": {}, "judge_sd": {},
+                "judge_parse_ok": False, "error": "candidates"}
 
     persona = (
-        "Pair profile: two students, one with more C practice and one with less; both can read "
-        "compiler output but differ in patience with trace inspection.\n"
-        "Review these five candidates:\n" + candidates + "\n"
-        "Select the one best matched to this pair. Reply with 'SELECTED: <number>' and a short reason.\n"
+        f"{profile}\n\nReview these five candidates:\n{candidates}\n\n"
+        "Evaluate each candidate step by step against four criteria: "
+        "(1) answerability, (2) structure and clarity, "
+        "(3) support for multiple solution strategies, "
+        "(4) alignment with the pair profile above. "
+        "Then reply with 'SELECTED: <number>' and a two-sentence justification.\n"
     )
-    selection = call_llm_traced(cfg, [role(persona)], session, trace, "selection")
-
-    cues = (
-        "Collaboration: locate the fault together.\n"
-        "Cooperation: split driver and navigator roles.\n"
-        "Negotiation: disagree about the root cause and decide on a patch.\n"
-        "Ideas sharing: explain and justify the hypothesis.\n"
-        "Rewrite the selected task into one collaborative debugging task with four labelled sections: "
-        "COLLABORATION:, COOPERATION:, NEGOTIATION:, IDEAS_SHARING:. Do not reveal the fix.\n"
-        + selection
-    )
-    final_task = call_llm_traced(cfg, [role(cues)], session, trace, "rewrite")
-
-    judge_prompt = (
-        "Score the following debugging task from 1 to 5 on each dimension. "
-        "Reply with one line per dimension in the form 'name: score'.\n"
-        + final_task
-    )
-    raw_judge = call_llm_traced(cfg, [role(judge_prompt)], session, trace, "judge")
-    scores = {}
-    for d in dims:
-        match = re.search(rf"{d}\s*:\s*([1-5])", raw_judge, re.IGNORECASE)
-        if match:
-            scores[d] = int(match.group(1))
-            trace.event("judge_scored", dimension=d, score=scores[d], parse_ok=True)
-    missing = [d for d in dims if d not in scores]
-    if missing:
+    selection, chosen = "", None
+    for attempt in range(2):
+        selection = call_llm_traced(cfg, [role(persona)], session, trace, "selection")
+        number = parse_selection(selection)
+        chosen = blocks.get(number) if number else None
+        if chosen:
+            break
         trace.event(
-            "judge_parse_failed", error_class="JudgeParseError",
-            missing=missing, expected=len(dims), parsed=len(scores),
+            "selection_parse_failed", attempt=attempt + 1,
+            error_class="SelectionParseError", selected=number,
         )
-    trace.event(
-        "item_parsed", module="judge", parse_ok=not missing,
-        parsed=len(scores), expected=len(dims),
+    if chosen is None:
+        return {"item_id": item["item_id"], "candidates": candidates, "selection": selection,
+                "final_task": "", "judge_raw": [], "judge_scores": {}, "judge_sd": {},
+                "judge_parse_ok": False, "error": "selection"}
+
+    sections = {}
+    for name, hints in SOCIAL_HINTS.items():
+        definition = cfg["judge"]["rubric"][name]["definition"]
+        section_prompt = (
+            "You are writing one section of a collaborative debugging task for introductory C students.\n"
+            f"Selected task:\n{chosen}\n\nPair profile:\n{profile}\n\n"
+            f"Competency: {name}.\nDefinition: {definition}\n"
+            "Examples of the interaction hint to write:\n"
+            + "\n".join(f"- {hint}" for hint in hints)
+            + f"\n\nRewrite the task so it elicits {name}. Keep the statement and the defect, "
+            "and do not reveal or apply the fix. "
+            f"Reply with one section starting '{name.upper()}:' followed by the instruction for the pair."
+        )
+        section = call_llm_traced(
+            cfg, [role(section_prompt)], session, trace, f"social-{name}"
+        )
+        sections[name] = re.sub(
+            rf"^\s*{name.upper()}\s*:\s*", "", section, flags=re.IGNORECASE
+        ).strip()
+
+    final_task = chosen + "\n\n" + "\n\n".join(
+        f"{name.upper()}: {sections[name]}" for name in SOCIAL_HINTS
     )
     return {
         "item_id": item["item_id"],
+        "profile": profile,
         "candidates": candidates,
         "selection": selection,
+        "selected_task": chosen,
+        "sections": sections,
         "final_task": final_task,
-        "judge_raw": raw_judge,
-        "judge_scores": scores,
-        "judge_parse_ok": len(scores) == len(dims),
+    }
+
+
+def zero_shot_for_item(
+    item: dict, cfg: dict, session: str, trace: RunLog
+) -> dict:
+    profile = pair_profile(item)
+    prompt = (
+        "You are designing a debugging exercise for introductory C programmers.\n"
+        f"Pair profile:\n{profile}\n"
+        f"Authentic problem statement:\n{item['statement']}\n\n"
+        f"Buggy student code:\n{item['buggy_code']}\n\n"
+        "Produce one collaborative debugging task for this pair: a short task description "
+        "that asks them to locate and fix the defect. Do not reveal the fix."
+    )
+    task = call_llm_traced(cfg, [role(prompt)], session, trace, "zero-shot")
+    return {"item_id": item["item_id"], "profile": profile, "final_task": task}
+
+
+def judge_summary(records: list[dict], dimensions: list[str]) -> dict:
+    parsed = [record for record in records if record.get("judge_parse_ok")]
+    return {
+        "n_items": len(records),
+        "judge_parseable": len(parsed),
+        "mean_by_dimension": {
+            dimension: round(mean(r["judge_scores"][dimension] for r in parsed), 4)
+            if parsed else None
+            for dimension in dimensions
+        },
+        "mean_within_item_sd": {
+            dimension: round(mean(r["judge_sd"][dimension] for r in parsed), 4)
+            if parsed else None
+            for dimension in dimensions
+        },
     }
 
 
@@ -344,9 +622,11 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
 
     with trace.stage("verify_data"):
         all_items = load_items(cfg)
+    with trace.stage("admission"):
+        admitted, admission = admitted_items(all_items, cfg, trace)
     with trace.stage("sampling"):
         rng = random.Random(cfg["seed"])
-        items = rng.sample(all_items, min(cfg["data"]["n_items"], len(all_items)))
+        items = rng.sample(admitted, min(cfg["data"]["n_items"], len(admitted)))
         items.sort(key=lambda x: x["item_id"])
     with trace.stage("compile"):
         exec_results, execution = execution_metrics(items, cfg, trace)
@@ -359,23 +639,59 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
 
     generation = None
     if not args.prepare_only:
+        dimensions = list(cfg["judge"]["rubric"])
+        session = str(uuid.uuid5(uuid.NAMESPACE_URL, cfg["experiment"] + cfg["data"]["commit"]))
+        records, zero_shot_records = [], []
         with trace.stage("generation"):
-            session = str(uuid.uuid5(uuid.NAMESPACE_URL, cfg["experiment"] + cfg["data"]["commit"]))
-            records = []
             for item in items:
                 with trace.item(item["item_id"]):
-                    records.append(generation_for_item(item, cfg, session, trace))
-            (derived / "generations.jsonl").write_text(
-                "\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n", encoding="utf-8"
-            )
+                    try:
+                        records.append(generation_for_item(item, cfg, session, trace))
+                    except Exception as exc:
+                        trace.event(
+                            "generation_failed", stage="proposed",
+                            error_class=type(exc).__name__,
+                        )
+                        records.append({"item_id": item["item_id"], "final_task": "",
+                                        "profile": pair_profile(item)})
+                    try:
+                        zero_shot_records.append(
+                            zero_shot_for_item(item, cfg, session, trace)
+                        )
+                    except Exception as exc:
+                        trace.event(
+                            "generation_failed", stage="zero_shot",
+                            error_class=type(exc).__name__,
+                        )
+                        zero_shot_records.append({"item_id": item["item_id"], "final_task": "",
+                                                  "profile": pair_profile(item)})
         with trace.stage("judge"):
-            parsed = [r for r in records if r["judge_parse_ok"]]
+            for record, tag in (
+                *((record, "proposed") for record in records),
+                *((record, "zero-shot") for record in zero_shot_records),
+            ):
+                if not record["final_task"]:
+                    record.update({"judge_raw": [], "judge_scores": {}, "judge_sd": {},
+                                   "judge_parse_ok": False})
+                    continue
+                with trace.item(record["item_id"]):
+                    record.update(judge_task(
+                        cfg, record["final_task"], record["profile"], session, trace, tag
+                    ))
+            (derived / "generations.jsonl").write_text(
+                "\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
+                encoding="utf-8",
+            )
+            (derived / "zero_shot.jsonl").write_text(
+                "\n".join(json.dumps(r, ensure_ascii=False) for r in zero_shot_records) + "\n",
+                encoding="utf-8",
+            )
             generation = {
-                "n_items": len(records),
-                "judge_parseable": len(parsed),
-                "mean_by_dimension": {
-                    d: round(sum(r["judge_scores"][d] for r in parsed) / len(parsed), 4) if parsed else None
-                    for d in cfg["judge"]["dimensions"]
+                **judge_summary(records, dimensions),
+                "samples_per_item": int(cfg["judge"]["samples"]),
+                "zero_shot": {
+                    **judge_summary(zero_shot_records, dimensions),
+                    "samples_per_item": int(cfg["judge"]["samples"]),
                 },
             }
 
@@ -392,11 +708,14 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
             "commit": cfg["data"]["commit"],
             "archive_sha256": cfg["data"]["sha256"],
             "n_items_available": len(all_items),
+            "n_items_admitted": len(admitted),
             "n_items_selected": len(items),
+            "admission": admission,
         },
         "model": None if args.prepare_only else {
             "name": cfg["model"]["name"],
             "base_url": cfg["model"]["base_url"],
+            "temperature": cfg["model"]["temperature"],
         },
         "execution": execution,
         "generation": generation,
@@ -411,6 +730,7 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
         "download_date": "2026-11-23",
         "local_archive": cfg["data"]["archive"],
         "n_items_available": len(all_items),
+        "n_items_admitted": len(admitted),
     }, indent=2) + "\n", encoding="utf-8")
     trace.write_provenance(
         data_sha256=cfg["data"]["sha256"],
@@ -419,12 +739,14 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
         model=None if args.prepare_only else cfg["model"]["name"],
         gateway=None if args.prepare_only else cfg["model"]["base_url"],
         n_items=len(items),
+        n_items_admitted=len(admitted),
+        judge_samples=None if args.prepare_only else cfg["judge"]["samples"],
     )
     with (ROOT / "experiments/LEDGER.md").open("a", encoding="utf-8") as fh:
         fh.write(
             f"| {datetime.now(timezone.utc).date()} | {cfg['experiment']} | "
             f"structured prompts elicit collaborative debugging | seed={cfg['seed']}, "
-            f"n={len(items)}, mode={mode}, run_id={trace.run_id} | "
+            f"n={len(items)}, admitted={len(admitted)}, mode={mode}, run_id={trace.run_id} | "
             f"fail_to_pass={execution['fail_to_pass_rate']} | "
             f"{'data verified only' if args.prepare_only else 'generation recorded'} |\n"
         )
