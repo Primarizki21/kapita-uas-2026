@@ -62,7 +62,7 @@ SNIPPETS = {
     "report": source_block(REPORT, "main"),
 }
 
-INTRO = """Notebook ini menelusuri satu pertanyaan: apakah struktur prompt tiga modul SocioMathLLM dapat dipakai untuk menghasilkan tugas debugging C, dan apakah tugas itu bisa diperiksa dengan kompilasi, test, dan rubrik. Bagian 2 menjelaskan data mentah dan data turunan, bagian 3 memperlihatkan satu butir secara utuh, bagian 4 menjelaskan arti fail-to-pass, bagian 5 memperlihatkan tugas akhir beserta skor judge dan pembanding zero-shot. Semua angka dibaca dari artifact run `EXP-001`, bukan dihitung ulang dari data mentah."""
+INTRO = """Notebook ini menelusuri satu pertanyaan: apakah struktur prompt tiga modul SocioMathLLM dapat dipakai untuk menghasilkan tugas debugging C, dan apakah tugas itu bisa diperiksa dengan kompilasi, test, dan rubrik. Bagian 2 menjelaskan data mentah dan data turunan, bagian 3 memperlihatkan satu butir secara utuh, bagian 4 menjelaskan arti fail-to-pass, bagian 5 memperlihatkan tugas akhir beserta skor judge, pembanding zero-shot, dan audit kebocoran. Semua angka dibaca dari artifact run `EXP-001`, bukan dihitung ulang dari data mentah."""
 
 PAIRS = [
     (
@@ -207,7 +207,7 @@ show_figure("pass_rate_per_item.png")""",
     ),
     (
         "5. Prompt dan judge",
-        "Tiga modul prompt berjalan berurutan untuk setiap butir. Contextualization menghasilkan lima kandidat tugas dari pernyataan soal dan kode buggy. Personalization memakai profil per butir (lab, jumlah test, panjang kode) dan menilai kandidat dengan empat kriteria paper: answerability, structure and clarity, dukungan beberapa strategi solusi, dan kesesuaian dengan profil. Socialization menjalankan empat prompt terpisah, satu per kompetensi, masing-masing dengan definisi dari rubrik dan dua contoh hint. Tidak ada fine-tuning; seluruh perilaku berasal dari teks prompt.\n\nJudge hanya membaca tugas akhir, bukan percakapan. Tujuh dimensi diberi anchor 1, 3, dan 5: authenticity, clarity, profile_fit, collaboration, cooperation, negotiation, ideas_sharing. Setiap tugas dinilai tiga kali pada temperature 0,7, lalu dilaporkan rerata dan simpangan baku dalam butir. Kondisi zero-shot memakai satu prompt tanpa modul dan dinilai dengan rubrik yang sama, sehingga selisih rerata adalah perbandingan yang bisa diperiksa, bukan klaim belajar.",
+        "Tiga modul prompt berjalan berurutan untuk setiap butir. Contextualization menghasilkan lima kandidat tugas dari pernyataan soal dan kode buggy. Personalization memakai profil per butir (lab, jumlah test, panjang kode) dan menilai kandidat dengan empat kriteria paper: answerability, structure and clarity, dukungan beberapa strategi solusi, dan kesesuaian dengan profil. Socialization menjalankan empat prompt terpisah, satu per kompetensi, masing-masing dengan definisi dari rubrik dan dua contoh hint. Tidak ada fine-tuning; seluruh perilaku berasal dari teks prompt.\n\nJudge hanya membaca tugas akhir, bukan percakapan. Delapan dimensi diberi anchor 1, 3, dan 5: authenticity, clarity, profile_fit, no_leakage, collaboration, cooperation, negotiation, ideas_sharing. Setiap tugas dinilai tiga kali pada temperature 0,7, lalu dilaporkan rerata dan simpangan baku dalam butir. Kondisi zero-shot memakai satu prompt tanpa modul dan dinilai dengan rubrik yang sama, sehingga selisih rerata adalah perbandingan yang bisa diperiksa, bukan klaim belajar. Audit kebocoran memeriksa apakah tugas menyalin baris perbaikan atau menyebut lokasi, penyebab, atau perbaikan; sinyal leksikal dicatat di `leakage.json` dan tetap ditinjau manual.",
         "generation",
         """for name, spec in cfg["judge"]["rubric"].items():
     print(f"- {name}: {spec['definition']}")
@@ -229,6 +229,8 @@ print(pd.DataFrame(
     rows, columns=["dimension", "chain mean", "chain SD", "zero-shot mean"],
 ).to_string(index=False))
 print(f"judge parseable: chain {chain['judge_parseable']}/{chain['n_items']}, zero-shot {zero['judge_parseable']}/{zero['n_items']}")
+print("leakage chain:", chain.get("leakage", {}).get("chain"))
+print("leakage zero-shot:", chain.get("leakage", {}).get("zero_shot"))
 print("Contoh tugas akhir, utuh:")
 print(generations["final_task"].iloc[0])
 show_figure("judge_scores.png")""",

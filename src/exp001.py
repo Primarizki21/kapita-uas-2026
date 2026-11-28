@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """EXP-001: LLM framework for collaborative debugging task generation.
 
-Two modes:
+Three modes:
   --prepare-only  verify data and compute execution metrics, no network, no API key
+  --audit-only    recompute the lexical leakage audit from recorded generations
   (default)       run the three prompt modules plus the LLM judge
 
 The chain follows SocioMathLLM (ref01): five candidates, a step-by-step
@@ -15,6 +16,7 @@ judges frequently misjudge code correctness (2025-crupi-llm-judge-code, p. 1).
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import os
@@ -444,6 +446,14 @@ def pair_profile(item: dict) -> str:
     )
 
 
+def tests_brief(item: dict, limit: int = 4) -> str:
+    """Observable behaviour only: the failing input and the expected output."""
+    return "\n".join(
+        f"input {stdin.strip()!r} -> expected {expected.strip()!r}"
+        for stdin, expected in item["tests"][:limit]
+    )
+
+
 def judge_prompt(cfg: dict, task: str, profile: str) -> str:
     rows = []
     for name, spec in cfg["judge"]["rubric"].items():
@@ -504,9 +514,17 @@ def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> d
 
     context_prompt = (
         "You are designing a debugging exercise for introductory C programmers.\n"
-        f"Authentic problem statement:\n{statement}\n\nBuggy student code:\n{buggy}\n\n"
-        "Produce five distinct candidate debugging tasks. Use exactly five blocks starting "
-        "with 'CANDIDATE 1:' through 'CANDIDATE 5:'. Each block states what the partner must find and fix.\n"
+        f"Authentic problem statement:\n{statement}\n\n"
+        f"Buggy student code:\n{buggy}\n\n"
+        f"Bundled tests (stdin -> expected stdout):\n{tests_brief(item)}\n\n"
+        "Produce five distinct candidate exercises. Use exactly five blocks starting "
+        "with 'CANDIDATE 1:' through 'CANDIDATE 5:'. Each block has three parts: "
+        "(a) one observable symptom, such as a failing input with the expected and actual "
+        "output or a compiler message; (b) the pair's goal, which is to make the program "
+        "pass the bundled tests; (c) one constraint that leaves the repair open.\n"
+        "Do not name the faulty line, function, variable, operator, or root cause. "
+        "Do not state, quote, or imply the correction, and do not paste corrected code. "
+        "Avoid phrases such as 'the bug is', 'the problem is', and 'change X to Y'.\n"
     )
     candidates, blocks = "", {}
     for attempt in range(2):
@@ -525,11 +543,14 @@ def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> d
 
     persona = (
         f"{profile}\n\nReview these five candidates:\n{candidates}\n\n"
-        "Evaluate each candidate step by step against four criteria: "
+        "First reject every candidate that names the faulty line, function, variable, "
+        "operator, or root cause, or that states or implies the correction. "
+        "Then evaluate the remaining candidates step by step against four criteria: "
         "(1) answerability, (2) structure and clarity, "
         "(3) support for multiple solution strategies, "
         "(4) alignment with the pair profile above. "
-        "Then reply with 'SELECTED: <number>' and a two-sentence justification.\n"
+        "Reply with 'SELECTED: <number>' and a two-sentence justification. "
+        "If every candidate leaks, reply 'SELECTED: none'.\n"
     )
     selection, chosen = "", None
     for attempt in range(2):
@@ -556,8 +577,10 @@ def generation_for_item(item: dict, cfg: dict, session: str, trace: RunLog) -> d
             f"Competency: {name}.\nDefinition: {definition}\n"
             "Examples of the interaction hint to write:\n"
             + "\n".join(f"- {hint}" for hint in hints)
-            + f"\n\nRewrite the task so it elicits {name}. Keep the statement and the defect, "
-            "and do not reveal or apply the fix. "
+            + f"\n\nRewrite the task so it elicits {name}. Keep the observable symptom, "
+            "the bundled tests, and the constraint. If the selected task names the faulty "
+            "line, function, variable, operator, or root cause, remove that diagnosis. "
+            "Do not state, quote, or imply the correction, and do not apply it. "
             f"Reply with one section starting '{name.upper()}:' followed by the instruction for the pair."
         )
         section = call_llm_traced(
@@ -586,12 +609,14 @@ def zero_shot_for_item(
 ) -> dict:
     profile = pair_profile(item)
     prompt = (
-        "You are designing a debugging exercise for introductory C programmers.\n"
+        "You are designing a collaborative debugging exercise for introductory C programmers.\n"
         f"Pair profile:\n{profile}\n"
         f"Authentic problem statement:\n{item['statement']}\n\n"
         f"Buggy student code:\n{item['buggy_code']}\n\n"
-        "Produce one collaborative debugging task for this pair: a short task description "
-        "that asks them to locate and fix the defect. Do not reveal the fix."
+        f"Bundled tests (stdin -> expected stdout):\n{tests_brief(item)}\n\n"
+        "Produce one exercise: a short symptom description and the goal of making the program "
+        "pass the bundled tests. Do not name the faulty line, function, variable, operator, or "
+        "root cause. Do not state, quote, or imply the correction, and do not paste corrected code."
     )
     task = call_llm_traced(cfg, [role(prompt)], session, trace, "zero-shot")
     return {"item_id": item["item_id"], "profile": profile, "final_task": task}
@@ -613,6 +638,99 @@ def judge_summary(records: list[dict], dimensions: list[str]) -> dict:
             for dimension in dimensions
         },
     }
+
+
+LEAK_RE = re.compile(
+    r"(?i)(?:the (?:bug|error|fault|problem) (?:is|lies)|the fix is|fix by|"
+    r"off[- ]by[- ]one|uninitiali[sz]ed|out[- ]of[- ]bounds|divide by zero|"
+    r"assignment instead of comparison|wrong (?:format|condition|loop bound))"
+)
+SECTION_RE = re.compile(
+    r"(?im)^\s*(?:COLLABORATION|COOPERATION|NEGOTIATION|IDEAS_SHARING)\s*:"
+)
+
+
+def added_lines(buggy: str, correct: str) -> list[str]:
+    return [
+        text
+        for line in difflib.ndiff(buggy.splitlines(), correct.splitlines())
+        if line.startswith("+ ")
+        for text in [line[2:].strip()]
+        if len(text) >= 8 and text not in ("{", "}", "};")
+    ]
+
+
+def leakage_signals(task: str, buggy: str, correct: str) -> dict:
+    """Lexical signals, not a verdict: a human still decides whether the task leaks.
+
+    Diagnosis terms are searched only before the first social section, because
+    the negotiation cue legitimately asks the pair to discuss a root cause.
+    """
+    task_flat = " ".join(task.split())
+    plain_task = "".join(task.split())
+    lead = SECTION_RE.split(task, maxsplit=1)[0]
+    copied = [line for line in added_lines(buggy, correct)
+              if " ".join(line.split()) in task_flat]
+    return {
+        "copied_fixed_lines": copied,
+        "full_correct_program": "".join(correct.split()) in plain_task,
+        "diagnosis_terms": sorted({m.group(0).lower() for m in LEAK_RE.finditer(lead)}),
+    }
+
+
+def leakage_summary(records: list[dict], items: list[dict]) -> dict:
+    by_id = {item["item_id"]: item for item in items}
+    audited = []
+    for record in records:
+        item = by_id[record["item_id"]]
+        audited.append({
+            "item_id": record["item_id"],
+            **leakage_signals(record.get("final_task", ""),
+                              item["buggy_code"], item["correct_code"]),
+        })
+    return {
+        "counts": {
+            "n_tasks": len(audited),
+            "copied_fixed_line": sum(bool(row["copied_fixed_lines"]) for row in audited),
+            "full_correct_program": sum(row["full_correct_program"] for row in audited),
+            "diagnosis_term": sum(bool(row["diagnosis_terms"]) for row in audited),
+            "any_signal": sum(
+                bool(row["copied_fixed_lines"] or row["full_correct_program"]
+                     or row["diagnosis_terms"])
+                for row in audited
+            ),
+        },
+        "items": audited,
+    }
+
+
+def audit_only(cfg: dict) -> dict:
+    """Recompute the lexical audit from recorded generations, without network calls."""
+    exp_dir = ROOT / "experiments" / cfg["experiment"]
+    derived = ROOT / "data" / "processed" / cfg["experiment"]
+
+    def read(name: str) -> list[dict]:
+        return [json.loads(line) for line in
+                (derived / name).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    items = read("items.jsonl")
+    metrics_path = exp_dir / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8")) \
+        if metrics_path.is_file() else {}
+    leakage = {
+        "run_id": metrics.get("run_id"),
+        "chain": leakage_summary(read("generations.jsonl"), items),
+        "zero_shot": leakage_summary(read("zero_shot.jsonl"), items),
+    }
+    (exp_dir / "leakage.json").write_text(
+        json.dumps(leakage, indent=2) + "\n", encoding="utf-8"
+    )
+    if metrics.get("generation"):
+        metrics["generation"]["leakage"] = {
+            arm: leakage[arm]["counts"] for arm in ("chain", "zero_shot")
+        }
+        metrics_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    return leakage
 
 
 def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> None:
@@ -694,6 +812,18 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
                     "samples_per_item": int(cfg["judge"]["samples"]),
                 },
             }
+            leakage = {
+                "run_id": trace.run_id,
+                "chain": leakage_summary(records, items),
+                "zero_shot": leakage_summary(zero_shot_records, items),
+            }
+            (exp_dir / "leakage.json").write_text(
+                json.dumps(leakage, indent=2) + "\n", encoding="utf-8"
+            )
+            generation["leakage"] = {
+                arm: arm_data["counts"] for arm, arm_data in leakage.items()
+                if arm != "run_id"
+            }
 
     metrics = {
         "experiment": cfg["experiment"],
@@ -765,10 +895,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=str(ROOT / "experiments/EXP-001/config.yaml"))
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--audit-only", action="store_true")
     args = parser.parse_args()
     load_dotenv()
 
     cfg = load_config(Path(args.config))
+    if args.audit_only:
+        print(json.dumps(audit_only(cfg), indent=2))
+        return
     config_sha = sha256(Path(args.config))
     try:
         trace = RunLog(

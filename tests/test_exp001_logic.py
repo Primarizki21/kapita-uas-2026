@@ -12,11 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import exp001
 from exp001 import (
+    added_lines,
     judge_prompt,
+    leakage_signals,
     pair_profile,
     parse_candidates,
     parse_scores,
     parse_selection,
+    tests_brief,
     transitions,
 )
 
@@ -69,6 +72,40 @@ class PromptTest(unittest.TestCase):
         prompt = judge_prompt(cfg, "task text", "profile text")
         for fragment in ("joint work", "alone", "shared evidence", "quoted line", "task text"):
             self.assertIn(fragment, prompt)
+
+
+class LeakageAuditTest(unittest.TestCase):
+    def test_flags_copied_fix_and_diagnosis(self) -> None:
+        buggy = "int x = 0;\nreturn x;"
+        correct = "int x = 1;\nreturn x;"
+        task = "The bug is in the assignment. Change `int x = 1;` to match."
+        self.assertEqual(added_lines(buggy, correct), ["int x = 1;"])
+        signals = leakage_signals(task, buggy, correct)
+        self.assertEqual(signals["copied_fixed_lines"], ["int x = 1;"])
+        self.assertTrue(signals["diagnosis_terms"])
+        self.assertFalse(signals["full_correct_program"])
+
+    def test_symptom_only_task_is_clean(self) -> None:
+        signals = leakage_signals(
+            "For input 1 the program prints 0, expected 1. Make the tests pass.",
+            "int x = 0;\nreturn x;", "int x = 1;\nreturn x;",
+        )
+        self.assertEqual(signals["copied_fixed_lines"], [])
+        self.assertEqual(signals["diagnosis_terms"], [])
+
+    def test_social_section_root_cause_is_not_a_diagnosis(self) -> None:
+        signals = leakage_signals(
+            "For input 1 the program prints 0, expected 1.\n"
+            "COLLABORATION: state your suspected root cause.",
+            "int x = 0;\nreturn x;", "int x = 1;\nreturn x;",
+        )
+        self.assertEqual(signals["diagnosis_terms"], [])
+
+    def test_tests_brief_states_input_and_expected_output(self) -> None:
+        item = {"tests": [["2\n", "4\n"], ["3\n", "9\n"]]}
+        text = tests_brief(item)
+        self.assertIn("input '2' -> expected '4'", text)
+        self.assertIn("input '3' -> expected '9'", text)
 
 
 class AdmissionCacheTest(unittest.TestCase):

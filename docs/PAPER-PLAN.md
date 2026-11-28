@@ -4,7 +4,7 @@ Status: usulan, 2026-11-27. Naskah akhir berbahasa Inggris memakai template Goog
 
 ## Cerita makalah
 
-SocioMathLLM memakai urutan prompt contextualization, personalization, dan socialization untuk menghasilkan soal cerita geometri yang mengajak siswa berinteraksi. Pertanyaan kami: apakah urutan yang sama tetap berguna bila artefaknya bukan soal cerita, melainkan program C yang salah? Jawabannya: strukturnya dapat dipakai ulang, tetapi cara mengukurnya harus diganti. Dari 661 pasangan ITSP, 554 lolos definisi dataset; 20 dipilih dengan satu seed. Setiap butir melewati lima kandidat, seleksi bertahap, empat prompt sosial terpisah, dan judge tujuh dimensi dengan tiga sampel, ditambah satu kondisi zero-shot. Hasilnya pilot dan tidak membuktikan perubahan perilaku mahasiswa.
+SocioMathLLM memakai urutan prompt contextualization, personalization, dan socialization untuk menghasilkan soal cerita geometri yang mengajak siswa berinteraksi. Pertanyaan kami: apakah urutan yang sama tetap berguna bila artefaknya bukan soal cerita, melainkan program C yang salah? Jawabannya: strukturnya dapat dipakai ulang, tetapi cara mengukurnya harus diganti. Dari 661 pasangan ITSP, 554 lolos definisi dataset; 20 dipilih dengan satu seed. Setiap butir melewati lima kandidat, seleksi bertahap, empat prompt sosial terpisah, dan judge delapan dimensi dengan tiga sampel, ditambah satu kondisi zero-shot. Audit leksikal memeriksa kedua arm terhadap baris perbaikan dan istilah diagnosis. Hasilnya pilot dan tidak membuktikan perubahan perilaku mahasiswa.
 
 ## Batas klaim untuk Abstract dan Introduction
 
@@ -18,7 +18,7 @@ SocioMathLLM memakai urutan prompt contextualization, personalization, dan socia
 | Skor judge sama dengan perilaku sosial aktual. | Dilarang | judge menilai teks tugas, `docs/SCOPE.md` bagian 8.1 |
 | Evaluasi lengkap tiga sumber seperti paper. | Dilarang | tidak ada panel manusia, `docs/SCOPE.md` bagian 8.1 |
 
-Kalimat aman untuk hasil: "On this run, the chain condition received equal or higher mean rubric scores on all seven dimensions, strictly higher on six; the largest gap was negotiation (4.92 vs 3.20). Within-item SD is reported in the metrics file, and the chain output is longer." Kalimat yang tidak aman: "The tasks improved student collaboration."
+Kalimat aman untuk hasil: "On this run, the chain condition received strictly higher mean rubric scores on all eight dimensions; the largest gap was negotiation (4.92 vs 3.12). Within-item SD is reported in the metrics file, the chain output is longer, and a lexical audit found no copied corrected line or diagnosis term in the chain's openings." Kalimat yang tidak aman: "The tasks improved student collaboration."
 
 ## Peta bagian
 
@@ -29,8 +29,8 @@ Adapting the SocioMathLLM Prompt Framework to Generate Collaborative Debugging T
 ### Abstract, target 250-300 kata
 
 - Pesan utama: struktur kerangka dapat dipindah ke artefak baru, tetapi metrik harus mengikuti artefak itu.
-- Claim: adaptasi tiga modul berhasil dijalankan pada 20 butir ITSP yang lolos admission. Evidence: `experiments/EXP-001/metrics.json`, `run_id` `EXP-001-20261128T003729382206Z-d99bbfc6`.
-- Claim: 20 dari 20 butir fail-to-pass tanpa regresi; judge terbaca 20 dari 20 untuk rantai dan zero-shot. Evidence: berkas metrik yang sama.
+- Claim: adaptasi tiga modul berhasil dijalankan pada 20 butir ITSP yang lolos admission. Evidence: `experiments/EXP-001/metrics.json`, `run_id` `EXP-001-20261128T010730841371Z-543b9501`.
+- Claim: 20 dari 20 butir fail-to-pass tanpa regresi; judge terbaca 20 dari 20 untuk rantai dan zero-shot; audit leksikal tidak menemukan baris perbaikan yang disalin pada kedua arm. Evidence: `metrics.json` dan `leakage.json`.
 - Batas: sebut pilot, sebut tidak ada uji mahasiswa. Jangan sebut peningkatan; selisih zero-shot hanya deskriptif dan skor rantai mendekati batas atas rubrik.
 
 ### 1. Introduction
@@ -54,13 +54,13 @@ Adapting the SocioMathLLM Prompt Framework to Generate Collaborative Debugging T
 - Evidence: `experiments/EXP-001/config.yaml`; `experiments/EXP-001/metrics.json` bagian `data.admission`; `experiments/EXP-001/data-manifest.json` (tanggal unduh 2026-11-23).
 - Claim: validitas butir diperiksa dengan kompilasi `gcc` dan test tertanam sebelum generasi, lalu transisi per test dicatat untuk aturan partial repair ITSP.
 - Evidence: `src/exp001.py` (`admitted_items`, `transitions`); `metrics.json` bagian `execution_per_item`.
-- Jelaskan pemetaan tiga modul: soal asli plus kode buggy menjadi lima kandidat; profil per butir memilih satu kandidat dengan empat kriteria paper; empat prompt terpisah menuliskan satu bagian cue per kompetensi; judge menilai tujuh dimensi tiga kali.
+- Jelaskan pemetaan tiga modul: soal asli plus kode buggy menjadi lima kandidat; profil per butir memilih satu kandidat dengan empat kriteria paper; empat prompt terpisah menuliskan satu bagian cue per kompetensi; judge menilai delapan dimensi tiga kali. Kandidat yang menyebut lokasi, penyebab, atau perbaikan ditolak pada tahap seleksi; audit leksikal memeriksa keluaran akhir.
 
 ### 4. Results
 
 - Claim: angka eksekusi dan rubrik dari satu `run_id` tertentu.
-- Evidence: `experiments/EXP-001/metrics.json`: 611 kode buggy dan 612 kode correct terkompilasi, 562 correct lulus semua test, 554 pasangan lolos, 20 butir dipilih, 20 dari 20 fail-to-pass tanpa regresi, 10 dari 20 butir gagal lebih dari separuh test. Judge terbaca 20 dari 20 untuk rantai dan zero-shot. Rerata rantai: authenticity 5,00; clarity 4,93; profile_fit 5,00; collaboration 5,00; cooperation 5,00; negotiation 4,92; ideas sharing 5,00. Rerata zero-shot: 4,95; 4,85; 5,00; 4,57; 4,90; 3,20; 4,68. SD dalam butir 0,00 sampai 0,24.
-- Sertakan `attempt: 1` dan config hash `d99bbfc6...` agar angka tidak tercampur dengan run lain.
+- Evidence: `experiments/EXP-001/metrics.json`: 611 kode buggy dan 612 kode correct terkompilasi, 562 correct lulus semua test, 554 pasangan lolos, 20 butir dipilih, 20 dari 20 fail-to-pass tanpa regresi, 10 dari 20 butir gagal lebih dari separuh test. Judge terbaca 20 dari 20 untuk rantai dan zero-shot. Rerata rantai: authenticity 4,97; clarity 4,98; profile_fit 4,97; no_leakage 4,92; collaboration 4,97; cooperation 4,98; negotiation 4,92; ideas sharing 5,00. Rerata zero-shot: 4,88; 4,83; 4,72; 4,85; 4,18; 4,28; 3,12; 4,15. SD dalam butir 0,00 sampai 0,41. `experiments/EXP-001/leakage.json`: rantai 0 dari 20 sinyal, zero-shot 1 dari 20 (`off-by-one` dalam peringatan, bukan diagnosis langsung).
+- Sertakan `attempt: 1` dan config hash `543b9501...` agar angka tidak tercampur dengan run lain.
 - Nyatakan bahwa angka judge dapat berubah karena temperature 0,7 dan tiga sampel; sebut skor rantai mendekati batas atas dan keluaran rantai lebih panjang, sehingga selisih zero-shot tidak boleh dibaca sebagai kualitas murni.
 
 ### 5. Discussion
@@ -72,7 +72,7 @@ Adapting the SocioMathLLM Prompt Framework to Generate Collaborative Debugging T
 
 ### 6. Limitations
 
-- Satu paragraf per pembatas, masing-masing dengan penunjuk: 20 dari 554 butir yang lolos admission; kesulitan hanya proxy id praktikum; profil pasangan hipotetis; tanpa panel manusia dan ICC; satu model lewat satu gateway; satu arm zero-shot tanpa ablasi modul dan rawan length bias; tanpa audit kebocoran solusi; batas tumpang tindih 20% belum diukur.
+- Satu paragraf per pembatas, masing-masing dengan penunjuk: 20 dari 554 butir yang lolos admission; kesulitan hanya proxy id praktikum; profil pasangan hipotetis; tanpa panel manusia dan ICC; satu model lewat satu gateway; satu arm zero-shot tanpa ablasi modul dan rawan length bias; audit kebocoran leksikal dengan satu peninjau; batas tumpang tindih 20% belum diukur.
 - Evidence: `docs/SCOPE.md` bagian 8.1 sampai 8.4.
 
 ### 7. Conclusion
@@ -86,6 +86,7 @@ Adapting the SocioMathLLM Prompt Framework to Generate Collaborative Debugging T
 |---|---|---|
 | Tabel 1 | Perbandingan SocioMathLLM dan studi ini | `docs/SCOPE.md` bagian 2. Caption di atas, tiga garis horizontal, tanpa garis vertikal. |
 | Tabel 2 | Hasil EXP-001 | `experiments/EXP-001/metrics.json`. Sertakan `run_id` di caption atau narasi. |
+| Tabel 3 | Sinyal kebocoran per arm | `experiments/EXP-001/leakage.json` dan kolom `no_leakage` di `metrics.json`. Laporkan hitungan leksikal dan hasil tinjauan manual. |
 | Gambar 1 | Diagram alur tiga modul, empat prompt sosial, judge, dan arm zero-shot | Buat baru, monokrom, dari `src/exp001.py` (`generation_for_item`, `judge_task`, `zero_shot_for_item`). Caption di bawah. |
 | Gambar 2 | Rata-rata skor judge per dimensi, rantai vs zero-shot | `src/exp001_report.py` menghasilkan `judge_scores.png` di folder yang diabaikan git. Regenerate lalu salin ke path yang ter-commit. |
 | Gambar 3 | Tingkat lulus test per butir | Sumber sama, berkas `pass_rate_per_item.png`. Perlakuan sama seperti Gambar 2. |

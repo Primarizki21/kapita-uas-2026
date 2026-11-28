@@ -32,20 +32,25 @@ judge:
   scale_max: 5
   rubric:
     authenticity:
-      definition: The task is grounded in the original ITSP statement and the student's own program.
+      definition: The task is grounded in the original ITSP statement and the student's own program, using observable behaviour rather than a diagnosis.
       low: generic task, no link to the statement
-      mid: refers to the statement but the defect context is vague
-      high: names the failure in the original statement and program
+      mid: refers to the statement but the symptom is vague
+      high: quotes a failing input or compiler message from the original program
     clarity:
-      definition: The statement, the defect location and the required deliverable are unambiguous for introductory C students.
+      definition: The observable symptom, the bundled tests, and the required deliverable are unambiguous for introductory C students.
       low: partners cannot tell what to inspect or deliver
-      mid: deliverable is clear but the defect context is loose
+      mid: deliverable is clear but the symptom is loose
       high: both partners can act without asking what to do
     profile_fit:
       definition: The task uses the supplied pair profile, its experience gap, diagnostic patience and role split.
       low: ignores the profile
       mid: mentions the profile without using it
       high: assigns work that fits each partner's stated experience and patience
+    no_leakage:
+      definition: The task withholds the defect's location, cause, and correction; it gives only observable behaviour, tests, and constraints.
+      low: names the faulty line or states the fix
+      mid: hints at the faulty region or the cause without giving the correction
+      high: gives only inputs, expected and actual outputs, compiler messages, and collaboration constraints
     collaboration:
       definition: "Joint fault localization: both partners contribute evidence about where the failure originates."
       low: one partner acts alone

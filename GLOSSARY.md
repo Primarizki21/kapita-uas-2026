@@ -26,5 +26,8 @@ Pengujian kembali suatu framework dengan model yang berbeda dari model pada stud
 ## Public benchmark
 Kumpulan data dengan sumber, lisensi, dan versi yang dapat dicek pihak lain. Tidak mencakup data yang dibuat khusus oleh kelompok untuk penelitian ini.
 
+## Leakage
+Keadaan tugas yang menyebut lokasi, penyebab, atau perbaikan sehingga pekerjaan debugging selesai sebelum pasangan mencarinya sendiri. Audit leksikal memeriksa salinan baris perbaikan, program correct yang ditempel, dan istilah diagnosis pada pembuka tugas; hasilnya sinyal, bukan putusan semantik.
+
 ## Fail-to-pass
 Sifat dari kasus debugging yang sah: kode buggy gagal pada test tertentu sedangkan kode rujukan lulus. Dipakai sebagai pemeriksaan validitas butir, bukan sebagai metrik kualitas generasi.

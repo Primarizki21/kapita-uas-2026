@@ -1,9 +1,9 @@
 {
   "experiment": "EXP-001",
-  "generated_at": "2026-11-28T00:54:22.773631+00:00",
-  "config_sha256": "d99bbfc6593d31910c738c0cb62b7c31971bd075bf49e1a000799b86e9bf5037",
+  "generated_at": "2026-11-28T01:18:57.467252+00:00",
+  "config_sha256": "543b9501bc591b88f942f1666df14ab826ca898871ae5af8be2b3a0fc3792cab",
   "seed": 20261123,
-  "run_id": "EXP-001-20261128T003729382206Z-d99bbfc6",
+  "run_id": "EXP-001-20261128T010730841371Z-543b9501",
   "attempt": 1,
   "events_path": "experiments/EXP-001/events.jsonl",
   "data": {
@@ -39,21 +39,23 @@
     "n_items": 20,
     "judge_parseable": 20,
     "mean_by_dimension": {
-      "authenticity": 5,
-      "clarity": 4.9334,
-      "profile_fit": 5,
-      "collaboration": 5,
-      "cooperation": 5,
+      "authenticity": 4.9667,
+      "clarity": 4.9833,
+      "profile_fit": 4.9667,
+      "no_leakage": 4.9167,
+      "collaboration": 4.9667,
+      "cooperation": 4.9833,
       "negotiation": 4.9167,
       "ideas_sharing": 5
     },
     "mean_within_item_sd": {
-      "authenticity": 0.0,
-      "clarity": 0.0942,
-      "profile_fit": 0.0,
-      "collaboration": 0.0,
-      "cooperation": 0.0,
-      "negotiation": 0.0471,
+      "authenticity": 0.0471,
+      "clarity": 0.0235,
+      "profile_fit": 0.0471,
+      "no_leakage": 0.0942,
+      "collaboration": 0.0471,
+      "cooperation": 0.0235,
+      "negotiation": 0.0942,
       "ideas_sharing": 0.0
     },
     "samples_per_item": 3,
@@ -61,24 +63,42 @@
       "n_items": 20,
       "judge_parseable": 20,
       "mean_by_dimension": {
-        "authenticity": 4.95,
-        "clarity": 4.85,
-        "profile_fit": 5,
-        "collaboration": 4.5667,
-        "cooperation": 4.9001,
-        "negotiation": 3.2001,
-        "ideas_sharing": 4.6834
+        "authenticity": 4.8834,
+        "clarity": 4.8333,
+        "profile_fit": 4.7166,
+        "no_leakage": 4.85,
+        "collaboration": 4.1833,
+        "cooperation": 4.2834,
+        "negotiation": 3.1166,
+        "ideas_sharing": 4.15
       },
       "mean_within_item_sd": {
-        "authenticity": 0.0707,
-        "clarity": 0.1648,
-        "profile_fit": 0.0,
-        "collaboration": 0.1884,
-        "cooperation": 0.1177,
-        "negotiation": 0.2119,
-        "ideas_sharing": 0.2355
+        "authenticity": 0.0706,
+        "clarity": 0.0942,
+        "profile_fit": 0.1648,
+        "no_leakage": 0.1413,
+        "collaboration": 0.3171,
+        "cooperation": 0.4113,
+        "negotiation": 0.2936,
+        "ideas_sharing": 0.3407
       },
       "samples_per_item": 3
+    },
+    "leakage": {
+      "chain": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 0,
+        "any_signal": 0
+      },
+      "zero_shot": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 1,
+        "any_signal": 1
+      }
     }
   },
   "execution_per_item": [
