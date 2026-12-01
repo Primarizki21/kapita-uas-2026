@@ -17,19 +17,60 @@ model:
   name: deepseek-v4.1-flash
   thinking: disabled
   api_key_env: OPENCODE_API_KEY
-  user_agent: kapita-uas-exp001/1.0
+  user_agent: kapita-uas-exp001/2.0
   session_header: x-opencode-session
-  temperature: 0.7
-  max_tokens: 1024
+  temperature: 1.0
+  top_p: 1.0
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+  max_tokens: 2048
   timeout_s: 60
 
 judge:
-  dimensions:
-    - collaboration
-    - cooperation
-    - negotiation
-    - ideas_sharing
+  samples: 3
+  temperature: 0.7
   scale_max: 5
+  rubric:
+    authenticity:
+      definition: The task is grounded in the original ITSP statement and the student's own program, using observable behaviour rather than a diagnosis.
+      low: generic task, no link to the statement
+      mid: refers to the statement but the symptom is vague
+      high: quotes a failing input or compiler message from the original program
+    clarity:
+      definition: The observable symptom, the bundled tests, and the required deliverable are unambiguous for introductory C students.
+      low: partners cannot tell what to inspect or deliver
+      mid: deliverable is clear but the symptom is loose
+      high: both partners can act without asking what to do
+    profile_fit:
+      definition: The task uses the supplied pair profile, its experience gap, diagnostic patience and role split.
+      low: ignores the profile
+      mid: mentions the profile without using it
+      high: assigns work that fits each partner's stated experience and patience
+    no_leakage:
+      definition: The task withholds the defect's location, cause, and correction; it gives only observable behaviour, tests, and constraints.
+      low: names the faulty line or states the fix
+      mid: hints at the faulty region or the cause without giving the correction
+      high: gives only inputs, expected and actual outputs, compiler messages, and collaboration constraints
+    collaboration:
+      definition: "Joint fault localization: both partners contribute evidence about where the failure originates."
+      low: one partner acts alone
+      mid: one partner acts and the other agrees
+      high: both contribute distinct evidence about the fault
+    cooperation:
+      definition: Role split between driver and navigator, including who runs the tests and who reads the code.
+      low: no roles
+      mid: roles named but not tied to actions
+      high: roles tied to running tests, reading code, and rotating
+    negotiation:
+      definition: Disagreement about the root cause or the patch, followed by a decision.
+      low: no disagreement or no decision
+      mid: disagreement without a decision rule
+      high: disagreement resolved by evidence and a stated choice
+    ideas_sharing:
+      definition: Explaining a hypothesis and justifying it with compiler output or code structure.
+      low: no hypothesis or no justification
+      mid: hypothesis stated without evidence
+      high: hypothesis justified by a specific line or output
 
 evaluation:
   gcc: gcc

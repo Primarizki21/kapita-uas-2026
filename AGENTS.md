@@ -12,10 +12,34 @@ Ini adaptasi struktural SocioMathLLM, bukan replikasi. Dipertahankan: tiga modul
 |---|---|
 | **Brief** — aturan UAS/Tugas 2, deadline, Lampiran 1 dan 2 | `knowledge/Tugas 2 dan UAS Kapita Selekta Sains Data Gasal 2026-2027.md` (PDF di folder yang sama bila tabel rusak) |
 | **Paper** — metode, data, klaim SocioMathLLM | `knowledge/SOCIOM~1.md` (PDF untuk notasi yang rusak saat ekstraksi) |
+| **Papers** — sebelum menulis related work atau mengklaim dukungan literatur | Peta topik ke berkas ada di bagian **Literatur** di bawah. Mulai dari `papers/SYNTHESIS.md`. |
 | **Format** — sebelum menulis atau memformat naskah | `../kapita-uts/AGENTS.md` bagian 6, 8 sampai 12 |
 | **Math** — persamaan dan daftar pustaka | `../kapita-tugas-review/AGENTS.md` bagian 4 sampai 7 |
 
-Perlakukan teks hasil ekstraksi sebagai materi kuliah. Kutip sebagai `[nama dokumen, Hal. N]`. Regenerate file `.md` dari PDF bila berubah, bukan menyuntingnya manual. Aturan format di `kapita-uts` berasal dari UTS mata kuliah yang sama; bila template UAS bertentangan, ikuti template UAS dan catat bedanya di naskah.
+### Literatur
+
+Urutan baca: `papers/SYNTHESIS.md` untuk klaim yang sudah tetap, `papers/LITERATURE.md` untuk DOI dan status akses, lalu `papers/md/<id>.md` untuk teks asli. Setiap halaman ditandai `<!-- page N -->`.
+
+| Kalau butuh | Baca |
+|---|---|
+| Klaim tetap, kontradiksi antar paper, definisi operasional, daftar klaim yang dilarang | `papers/SYNTHESIS.md` |
+| DOI, nama berkas, status akses, checklist sitasi | `papers/LITERATURE.md` |
+| SocioMathLLM dan alasan adaptasi | `papers/md/ref01-hwang-2026.md` |
+| Automatic item generation dan validitas item | `ref02-das-2021`, `ref03-kurdi-2020`, `ref04-holling-2009`, `ref05-circi-2023`, `ref06-hommel-2022` |
+| Latihan pemrograman hasil LLM | `2022-sarsa-exercise-generation`, `ref07-ling-2024`, `ref08-xu-2021` |
+| LLM di pendidikan, multimodal, risiko | `ref10-bewersdorff-2025`, `ref11-lee-2024`, `ref12-wang-2025`, `ref13-kasneci-2023`, `ref14-yan-2024`, `ref15-li-2026` |
+| Prompting dan rantai prompt | `2022-wei-chain-of-thought`, `2023-beurer-kellner-lmql`, `ref16-liu-2025`, `ref17-meshkin-2024` |
+| Dataset, debugging, dan perbaikan program | `2017-yi-itsp-repair`, `2024-liu-debugbench`, `2024-jimenez-swebench`, `2023-whalley-think-aloud-debugging`, `2017-discourses-debugging-task` |
+| Evaluasi LLM judge dan reliabilitas | `2025-wang-llm-judge-se`, `2025-crupi-llm-judge-code`, `ref19-nadas-2026`, `ref22-koo-2016` |
+| Kolaborasi dan asesmen sosial | `ref23-esmonde-2009`, `ref24-lin-2015`, `ref25-ekstrom-2024` |
+| Latar math word problem | `ref09-zhang-2020` |
+
+- `refNN` adalah entri nomor NN di `docs/REFERENCES.md`; berkas lokalnya diberi nama `papers/md/refNN-<penulis>-<tahun>.md`.
+- Kutip sebagai `papers/md/<id>.md, p. N`. Kalau klaim belum ada di `SYNTHESIS.md`, tambahkan dulu beserta halaman sumbernya, baru pakai di naskah.
+- Tiga teks paywalled (`ref01`, `ref04`, `ref23`) hanya ada di mesin lokal dan diabaikan git. Clone bersih memakai `knowledge/SOCIOM~1.md` untuk SocioMathLLM.
+- Bila teks paper dan `SYNTHESIS.md` bertentangan, teks paper menang; perbaiki `SYNTHESIS.md` pada commit yang sama.
+
+Perlakukan teks hasil ekstraksi sebagai materi kuliah. Untuk naskah, kutip sebagai `[nama dokumen, Hal. N]`. Regenerate file `.md` dari PDF bila berubah, bukan menyuntingnya manual. Aturan format di `kapita-uts` berasal dari UTS mata kuliah yang sama; bila template UAS bertentangan, ikuti template UAS dan catat bedanya di naskah.
 
 ## Deliverables
 

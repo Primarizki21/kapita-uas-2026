@@ -21,6 +21,11 @@ data/raw/
 data/processed/
 results/
 experiments/outputs/
+papers/pdf/
+# Full text of paywalled articles: local reading only, not redistributed
+papers/md/ref01-*.md
+papers/md/ref04-*.md
+papers/md/ref23-*.md
 penilaian-anggota*/
 *penilaian-anggota*
 *peer-eval*
