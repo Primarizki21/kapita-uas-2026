@@ -1,0 +1,271 @@
+{
+  "generated_at": "2026-12-04T05:58:33.327973+00:00",
+  "source_run_id": "EXP-002-20261203T210826005771Z-83ef237f",
+  "config_sha256": "83ef237fe5ecbf0d84f750059c6bb15d20570bdbb3379fe2eec4898897f03f29",
+  "model": "deepseek-v4.1-flash",
+  "seed": 20261123,
+  "n_items": 554,
+  "workers": 4,
+  "usage": {
+    "totals": {
+      "calls": 12276,
+      "prompt_tokens": 10317115,
+      "completion_tokens": 3107426,
+      "reasoning_tokens": 0,
+      "cached_tokens": 3954816,
+      "list_cost": 3.71696943,
+      "allowance": 2.23017416,
+      "retries": 1146
+    },
+    "by_module": {
+      "candidates": {
+        "calls": 1681,
+        "prompt_tokens": 2159190,
+        "completion_tokens": 835293,
+        "reasoning_tokens": 0,
+        "cached_tokens": 75136,
+        "list_cost": 1.12694219,
+        "allowance": 0.67616487,
+        "retries": 89
+      },
+      "selection": {
+        "calls": 1192,
+        "prompt_tokens": 798396,
+        "completion_tokens": 1107519,
+        "reasoning_tokens": 0,
+        "cached_tokens": 40320,
+        "list_cost": 1.02254267,
+        "allowance": 0.61352542,
+        "retries": 129
+      },
+      "social-collaboration": {
+        "calls": 1106,
+        "prompt_tokens": 324438,
+        "completion_tokens": 246666,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "list_cost": 0.23991,
+        "allowance": 0.143946,
+        "retries": 230
+      },
+      "social-cooperation": {
+        "calls": 1106,
+        "prompt_tokens": 337710,
+        "completion_tokens": 211058,
+        "reasoning_tokens": 0,
+        "cached_tokens": 512,
+        "list_cost": 0.21844339,
+        "allowance": 0.13106603,
+        "retries": 124
+      },
+      "social-negotiation": {
+        "calls": 1106,
+        "prompt_tokens": 329968,
+        "completion_tokens": 220121,
+        "reasoning_tokens": 0,
+        "cached_tokens": 256,
+        "list_cost": 0.22303832,
+        "allowance": 0.13382299,
+        "retries": 121
+      },
+      "social-ideas_sharing": {
+        "calls": 1106,
+        "prompt_tokens": 332180,
+        "completion_tokens": 222882,
+        "reasoning_tokens": 0,
+        "cached_tokens": 256,
+        "list_cost": 0.22424012,
+        "allowance": 0.13454407,
+        "retries": 118
+      },
+      "ablation-no_context-judge-1": {
+        "calls": 552,
+        "prompt_tokens": 858891,
+        "completion_tokens": 29256,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "list_cost": 0.14638725,
+        "allowance": 0.08783235,
+        "retries": 72
+      },
+      "ablation-no_context-judge-2": {
+        "calls": 552,
+        "prompt_tokens": 858891,
+        "completion_tokens": 29256,
+        "reasoning_tokens": 0,
+        "cached_tokens": 821888,
+        "list_cost": 0.02556924,
+        "allowance": 0.01534057,
+        "retries": 41
+      },
+      "ablation-no_context-judge-3": {
+        "calls": 552,
+        "prompt_tokens": 858891,
+        "completion_tokens": 29256,
+        "reasoning_tokens": 0,
+        "cached_tokens": 821888,
+        "list_cost": 0.02556924,
+        "allowance": 0.01534057,
+        "retries": 35
+      },
+      "ablation-no_personalization-judge-1": {
+        "calls": 554,
+        "prompt_tokens": 779240,
+        "completion_tokens": 29362,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "list_cost": 0.20166165,
+        "allowance": 0.12099699,
+        "retries": 86
+      },
+      "ablation-no_personalization-judge-2": {
+        "calls": 554,
+        "prompt_tokens": 779240,
+        "completion_tokens": 29362,
+        "reasoning_tokens": 0,
+        "cached_tokens": 744448,
+        "list_cost": 0.03751095,
+        "allowance": 0.02250588,
+        "retries": 20
+      },
+      "ablation-no_personalization-judge-3": {
+        "calls": 554,
+        "prompt_tokens": 779240,
+        "completion_tokens": 29362,
+        "reasoning_tokens": 0,
+        "cached_tokens": 744448,
+        "list_cost": 0.03756026,
+        "allowance": 0.02253547,
+        "retries": 42
+      },
+      "ablation-no_socialization-judge-1": {
+        "calls": 554,
+        "prompt_tokens": 373835,
+        "completion_tokens": 29362,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "list_cost": 0.11797575,
+        "allowance": 0.07078545,
+        "retries": 10
+      },
+      "ablation-no_socialization-judge-2": {
+        "calls": 554,
+        "prompt_tokens": 373835,
+        "completion_tokens": 29362,
+        "reasoning_tokens": 0,
+        "cached_tokens": 353152,
+        "list_cost": 0.03484667,
+        "allowance": 0.02090623,
+        "retries": 16
+      },
+      "ablation-no_socialization-judge-3": {
+        "calls": 553,
+        "prompt_tokens": 373170,
+        "completion_tokens": 29309,
+        "reasoning_tokens": 0,
+        "cached_tokens": 352512,
+        "list_cost": 0.03477173,
+        "allowance": 0.02086127,
+        "retries": 13
+      }
+    }
+  },
+  "arms": {
+    "no_context": {
+      "n_items": 554,
+      "judge_parseable": 552,
+      "mean_by_dimension": {
+        "authenticity": 4.9958,
+        "clarity": 4.9903,
+        "profile_fit": 4.9873,
+        "no_leakage": 4.9735,
+        "collaboration": 4.9946,
+        "cooperation": 4.997,
+        "negotiation": 4.9541,
+        "ideas_sharing": 4.9964
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.006,
+        "clarity": 0.0128,
+        "profile_fit": 0.0171,
+        "no_leakage": 0.0367,
+        "collaboration": 0.0077,
+        "cooperation": 0.0043,
+        "negotiation": 0.0555,
+        "ideas_sharing": 0.0051
+      },
+      "leakage": {
+        "n_tasks": 554,
+        "copied_fixed_line": 4,
+        "full_correct_program": 0,
+        "diagnosis_term": 0,
+        "any_signal": 4
+      },
+      "samples_per_item": 3
+    },
+    "no_personalization": {
+      "n_items": 554,
+      "judge_parseable": 554,
+      "mean_by_dimension": {
+        "authenticity": 4.997,
+        "clarity": 4.9952,
+        "profile_fit": 4.9363,
+        "no_leakage": 4.9603,
+        "collaboration": 4.982,
+        "cooperation": 4.9946,
+        "negotiation": 4.9417,
+        "ideas_sharing": 4.9904
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.0043,
+        "clarity": 0.0068,
+        "profile_fit": 0.0816,
+        "no_leakage": 0.0442,
+        "collaboration": 0.0238,
+        "cooperation": 0.0077,
+        "negotiation": 0.0693,
+        "ideas_sharing": 0.0136
+      },
+      "leakage": {
+        "n_tasks": 554,
+        "copied_fixed_line": 2,
+        "full_correct_program": 0,
+        "diagnosis_term": 2,
+        "any_signal": 4
+      },
+      "samples_per_item": 3
+    },
+    "no_socialization": {
+      "n_items": 554,
+      "judge_parseable": 553,
+      "mean_by_dimension": {
+        "authenticity": 4.9801,
+        "clarity": 4.9343,
+        "profile_fit": 4.3725,
+        "no_leakage": 4.9651,
+        "collaboration": 4.0072,
+        "cooperation": 3.9819,
+        "negotiation": 3.2068,
+        "ideas_sharing": 4.0217
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.0219,
+        "clarity": 0.0628,
+        "profile_fit": 0.3463,
+        "no_leakage": 0.038,
+        "collaboration": 0.3978,
+        "cooperation": 0.4222,
+        "negotiation": 0.4024,
+        "ideas_sharing": 0.3928
+      },
+      "leakage": {
+        "n_tasks": 554,
+        "copied_fixed_line": 5,
+        "full_correct_program": 0,
+        "diagnosis_term": 1,
+        "any_signal": 6
+      },
+      "samples_per_item": 3
+    }
+  }
+}

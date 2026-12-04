@@ -1,6 +1,6 @@
 # kapita-uas-2026
 
-Repositori UAS Kapita Selekta Sains Data Gasal 2026/2027, kelompok 9, topik 1. EXP-001 mengadaptasi kerangka SocioMathLLM untuk menghasilkan collaborative debugging tasks dari dataset ITSP: tiga modul prompt, judge delapan dimensi ber-anchor, satu arm zero-shot, tiga arm ablasi, audit kebocoran, dan jejak audit tiap run. Angka makalah harus bisa ditelusur sampai artifact di `experiments/EXP-001/`.
+Repositori UAS Kapita Selekta Sains Data Gasal 2026/2027, kelompok 9, topik 1. EXP-002 menjalankan adaptasi kerangka SocioMathLLM untuk menghasilkan collaborative debugging tasks dari 554 butir ITSP: tiga modul prompt, judge delapan dimensi ber-anchor, satu arm zero-shot, tiga arm ablasi, audit kebocoran, dan jejak audit tiap run. Angka makalah harus bisa ditelusur sampai artifact di `experiments/EXP-002/`.
 
 ## Hubungan dengan SocioMathLLM
 
@@ -14,7 +14,7 @@ Studi ini mengadaptasi kerangka SocioMathLLM, bukan mereplikasikannya. Paper asl
 | Model | GPT-4o lewat API resmi | deepseek-v4.1-flash lewat gateway OpenCode |
 | Evaluasi | BLEU, METEOR, ROUGE-L, BLEURT, BERT, penilai manusia, LLM judge | kompilasi, test, rubrik judge ber-anchor, audit kebocoran, satu arm zero-shot, dan tiga arm ablasi |
 
-Alasannya: metrik teks paper mengukur kesamaan dengan soal referensi, sedangkan kita tidak punya tugas referensi buatan manusia. Karena itu yang diukur adalah keberhasilan eksekusi kode dan skor rubrik. Dari 661 pasangan ITSP, 554 lolos definisi dataset (buggy kompilasi, correct lulus semua test); 20 dipilih dengan seed `20261123`. Angka dari run terakhir ada di `experiments/EXP-001/metrics.json`.
+Alasannya: metrik teks paper mengukur kesamaan dengan soal referensi, sedangkan kita tidak punya tugas referensi buatan manusia. Karena itu yang diukur adalah keberhasilan eksekusi kode dan skor rubrik. Dari 661 pasangan ITSP, 554 lolos definisi dataset (buggy kompilasi, correct lulus semua test) dan seluruhnya dipakai. EXP-001 dengan 20 butir tetap tersimpan sebagai pilot. Angka dari run final ada di `experiments/EXP-002/metrics.json`.
 
 Batas klaim: satu arm zero-shot dan tiga arm ablasi deskriptif, tidak ada panel penilai manusia, tidak ada uji dengan mahasiswa, audit kebocoran bersifat leksikal dengan satu peninjau, dan batas tumpang tindih 20% belum dihitung. Makalah hanya boleh menyatakan adaptasi kerangka, bukan replikasi atau peningkatan terhadap paper. Detail di `docs/SCOPE.md` bagian 1, 2, dan 8.
 
@@ -49,35 +49,46 @@ uv sync --frozen
 cp .env.example .env
 # Edit .env dan isi OPENCODE_API_KEY=<kunci-anda>
 
-# 4. Jalankan prepare-only dulu, lalu full run.
-uv run python src/exp001.py --prepare-only
-uv run python src/exp001.py
+# 4. Jalankan prepare-only dulu, lalu full run pada 554 butir.
+uv run python src/exp001.py --config experiments/EXP-002/config.yaml --prepare-only
+uv run python src/exp001.py --config experiments/EXP-002/config.yaml
 
 # 5. Bangun plot.
-uv run python src/exp001_report.py
+uv run python src/exp001_report.py --experiment EXP-002
 
 # 6. Hitung ulang audit kebocoran dari generasi tersimpan, tanpa API.
-uv run python src/exp001.py --audit-only
+uv run python src/exp001.py --config experiments/EXP-002/config.yaml --audit-only
 
-# 7. Jalankan tiga arm ablasi leave-one-out pada 20 butir yang sama.
-uv run python src/exp001_ablation.py
+# 7. Jalankan tiga arm ablasi leave-one-out pada 554 butir yang sama.
+uv run python src/exp001_ablation.py --config experiments/EXP-002/config.yaml --workers 4
 ```
 
-`--prepare-only` menimpa `metrics.json` dengan `generation: null`, jadi jalankan sebelum full run. Pool admission di-cache di `experiments/EXP-001/admission.json` dan dipakai ulang selama hash arsip dan versi `gcc` sama, sehingga sampel 20 butir tidak bergeser karena timeout. Karena temperature judge 0,7 dengan tiga sampel, angka judge dapat berubah pada run berikutnya. Selalu sebutkan `run_id` saat memakai angka di makalah.
+`--prepare-only` menimpa `metrics.json` dengan `generation: null`, jadi jalankan sebelum full run. Pool admission di-cache di `experiments/EXP-002/admission.json` dan dipakai ulang selama hash arsip dan versi `gcc` sama, sehingga sampel 554 butir tidak bergeser karena timeout. Karena temperature judge 0,7 dengan tiga sampel, angka judge dapat berubah pada run berikutnya. Selalu sebutkan `run_id` saat memakai angka di makalah.
 
 ## Artifact
 
-- Commit: `experiments/EXP-001/{config.yaml,admission.json,metrics.json,leakage.json,ablations.json,events.jsonl,provenance.json,data-manifest.json}`, `experiments/LEDGER.md`, dan plot notebook.
-- Lokal, diabaikan git: `data/raw/`, `data/processed/` (termasuk `items.jsonl`, `generations.jsonl`, `zero_shot.jsonl`, `ablation-*.jsonl`), dan `experiments/outputs/EXP-001/` berisi `run.log`, `errors.log`, prompt/response mentah, `ablation/`, serta `figures/`.
+- Commit: `experiments/EXP-002/{config.yaml,admission.json,metrics.json,leakage.json,ablations.json,usage-summary.json,events.jsonl,provenance.json,data-manifest.json}`, `experiments/EXP-002/eda/`, `docs/figures/exp002/`, `docs/reports/exp002/eda.html`, dan `experiments/LEDGER.md`.
+- Lokal, diabaikan git: `data/raw/`, `data/processed/` (termasuk `items.jsonl`, `generations.jsonl`, `zero_shot.jsonl`, `ablation-*.jsonl`), dan `experiments/outputs/EXP-002/` berisi `run.log`, `errors.log`, prompt/response mentah, `ablation/`, serta `figures/`.
+- `experiments/EXP-001/` tetap ada sebagai pilot 20 butir.
 
 ## Test dan notebook
 
 ```bash
 uv run python -m unittest discover -s tests
 
-uv sync --extra notebook
-uv run python scripts/build_walkthrough_notebook.py
-# Buka notebooks/walkthrough.ipynb, lalu Restart and Run All
+# Bangun bundle EDA dari data lokal. Hasilnya sudah ter-commit.
+uv run python src/eda_bundle.py --experiment EXP-002
+
+# Jalankan notebook tanpa API.
+uv sync --frozen
+uv run --extra notebook jupyter lab notebooks/eda_exp002.ipynb
 ```
 
-`src/experiment_trace.py` adalah core trace reusable. `scripts/build_walkthrough_notebook.py` membangun notebook dari snippet kode dan artifact yang sudah ada.
+Bundle `experiments/EXP-002/eda/` menyimpan metadata butir, skor judge per butir, dan lima contoh tugas. Notebook `notebooks/eda_exp002.ipynb` membaca bundle itu dan agregat run, jadi Run All tidak memanggil model. HTML siap dibaca ada di `docs/reports/exp002/eda.html`; regenerate dengan:
+
+```bash
+uv run --extra notebook jupyter nbconvert --to html --execute notebooks/eda_exp002.ipynb \
+  --output-dir docs/reports/exp002 --output eda.html
+```
+
+`src/experiment_trace.py` adalah core trace reusable.

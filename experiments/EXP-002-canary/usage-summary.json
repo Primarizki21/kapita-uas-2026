@@ -1,0 +1,183 @@
+{
+  "totals": {
+    "calls": 261,
+    "prompt_tokens": 244870,
+    "completion_tokens": 57129,
+    "reasoning_tokens": 0,
+    "cached_tokens": 92800,
+    "list_cost": 0.05736628,
+    "allowance": 0.03441957,
+    "retries": 10
+  },
+  "by_module": {
+    "candidates": {
+      "calls": 20,
+      "prompt_tokens": 28589,
+      "completion_tokens": 10346,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.01049595,
+      "allowance": 0.00629757,
+      "retries": 2
+    },
+    "selection": {
+      "calls": 21,
+      "prompt_tokens": 14567,
+      "completion_tokens": 16640,
+      "reasoning_tokens": 0,
+      "cached_tokens": 640,
+      "list_cost": 0.01207497,
+      "allowance": 0.00724498,
+      "retries": 3
+    },
+    "social-collaboration": {
+      "calls": 20,
+      "prompt_tokens": 6673,
+      "completion_tokens": 5480,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.00428895,
+      "allowance": 0.00257337,
+      "retries": 0
+    },
+    "social-cooperation": {
+      "calls": 20,
+      "prompt_tokens": 6913,
+      "completion_tokens": 3459,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.00311235,
+      "allowance": 0.00186741,
+      "retries": 1
+    },
+    "social-negotiation": {
+      "calls": 20,
+      "prompt_tokens": 6773,
+      "completion_tokens": 4449,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.00368535,
+      "allowance": 0.00221121,
+      "retries": 0
+    },
+    "social-ideas_sharing": {
+      "calls": 20,
+      "prompt_tokens": 6813,
+      "completion_tokens": 4686,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.00383355,
+      "allowance": 0.00230013,
+      "retries": 0
+    },
+    "zero-shot": {
+      "calls": 20,
+      "prompt_tokens": 28229,
+      "completion_tokens": 5709,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.00765975,
+      "allowance": 0.00459585,
+      "retries": 0
+    },
+    "proposed-judge-1": {
+      "calls": 20,
+      "prompt_tokens": 31501,
+      "completion_tokens": 1060,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.00536115,
+      "allowance": 0.00321669,
+      "retries": 0
+    },
+    "proposed-judge-2": {
+      "calls": 20,
+      "prompt_tokens": 31501,
+      "completion_tokens": 1060,
+      "reasoning_tokens": 0,
+      "cached_tokens": 30208,
+      "list_cost": 0.00092057,
+      "allowance": 0.00055229,
+      "retries": 0
+    },
+    "proposed-judge-3": {
+      "calls": 20,
+      "prompt_tokens": 31501,
+      "completion_tokens": 1060,
+      "reasoning_tokens": 0,
+      "cached_tokens": 30208,
+      "list_cost": 0.00092057,
+      "allowance": 0.00055229,
+      "retries": 1
+    },
+    "zero-shot-judge-1": {
+      "calls": 20,
+      "prompt_tokens": 17270,
+      "completion_tokens": 1060,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "list_cost": 0.0032265,
+      "allowance": 0.0019359,
+      "retries": 0
+    },
+    "zero-shot-judge-2": {
+      "calls": 20,
+      "prompt_tokens": 17270,
+      "completion_tokens": 1060,
+      "reasoning_tokens": 0,
+      "cached_tokens": 15872,
+      "list_cost": 0.00089331,
+      "allowance": 0.00053594,
+      "retries": 3
+    },
+    "zero-shot-judge-3": {
+      "calls": 20,
+      "prompt_tokens": 17270,
+      "completion_tokens": 1060,
+      "reasoning_tokens": 0,
+      "cached_tokens": 15872,
+      "list_cost": 0.00089331,
+      "allowance": 0.00053594,
+      "retries": 0
+    }
+  },
+  "experiment": "EXP-002-canary",
+  "run_id": "EXP-002-canary-20261203T165026459375Z-e36748b4",
+  "model": "deepseek-v4.1-flash",
+  "plan": {
+    "start": {
+      "rolling": {
+        "status": "ok",
+        "percent": 1,
+        "resetsAt": "2026-12-03T21:04:20.000Z"
+      },
+      "weekly": {
+        "status": "ok",
+        "percent": 1,
+        "resetsAt": "2026-12-07T00:00:00.000Z"
+      },
+      "monthly": {
+        "status": "ok",
+        "percent": 0,
+        "resetsAt": "2027-01-03T05:53:00.000Z"
+      }
+    },
+    "end": {
+      "rolling": {
+        "status": "ok",
+        "percent": 1,
+        "resetsAt": "2026-12-03T21:04:20.000Z"
+      },
+      "weekly": {
+        "status": "ok",
+        "percent": 1,
+        "resetsAt": "2026-12-07T00:00:00.000Z"
+      },
+      "monthly": {
+        "status": "ok",
+        "percent": 0,
+        "resetsAt": "2027-01-03T05:53:00.000Z"
+      }
+    }
+  }
+}

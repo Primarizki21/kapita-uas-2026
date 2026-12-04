@@ -2,6 +2,8 @@
 
 Status: usulan, 2026-11-27. Naskah akhir berbahasa Inggris memakai template Google Docs dari brief (`knowledge/Tugas 2 dan UAS Kapita Selekta Sains Data Gasal 2026-2027.md` baris 26-29). Berkas ini catatan internal bahasa Indonesia. Turunan dari `docs/SCOPE.md`; batas klaim lengkap ada di bagian 8 dokumen itu dan tidak diulang di sini.
 
+Catatan 2026-12-04: EXP-002 dengan 554 butir adalah angka utama. EXP-001 dengan 20 butir hanya pilot dan tidak dipakai sebagai bukti utama. Notebook, gambar, dan HTML ada di `notebooks/eda_exp002.ipynb`, `docs/figures/exp002/`, dan `docs/reports/exp002/eda.html`. Angka di bagian Results di bawah masih versi pilot dan harus diganti saat naskah ditulis.
+
 ## Cerita makalah
 
 SocioMathLLM memakai urutan prompt contextualization, personalization, dan socialization untuk menghasilkan soal cerita geometri yang mengajak siswa berinteraksi. Pertanyaan kami: apakah urutan yang sama tetap berguna bila artefaknya bukan soal cerita, melainkan program C yang salah? Jawabannya: strukturnya dapat dipakai ulang, tetapi cara mengukurnya harus diganti. Dari 661 pasangan ITSP, 554 lolos definisi dataset; 20 dipilih dengan satu seed. Setiap butir melewati lima kandidat, seleksi bertahap, empat prompt sosial terpisah, dan judge delapan dimensi dengan tiga sampel, ditambah satu kondisi zero-shot. Audit leksikal memeriksa kedua arm terhadap baris perbaikan dan istilah diagnosis. Hasilnya pilot dan tidak membuktikan perubahan perilaku mahasiswa.
@@ -112,5 +114,5 @@ Cek warna: plot bawaan matplotlib mungkin berwarna. Sesuaikan ke skala abu-abu s
 2. Buat Tabel 1 dan 2, ditambah Gambar 1 sampai 3, lalu cek keterbacaan dan warna.
 3. Lengkapi daftar pustaka sampai 25 jurnal ber-DOI aktif.
 4. Periksa format akhir: abstract maksimal 350 kata, tanpa bullet di badan teks, caption tabel di atas dan gambar di bawah, setiap angka bisa ditelusur ke artifact.
-5. Notebook menyusul setelah naskah berjalan. Rapikan narasi lewat `scripts/build_walkthrough_notebook.py` bagian `INTRO` dan `PAIRS`, bukan dengan menyunting `notebooks/walkthrough.ipynb` langsung.
+5. Notebook EDA dan HTML sudah tersedia di `notebooks/eda_exp002.ipynb` dan `docs/reports/exp002/eda.html`. Pakai angka EXP-002, bukan pilot EXP-001.
 6. Package syntax dan data Tugas 2, lalu gate commit. Push dan PR tetap menjadi tindakan user.
