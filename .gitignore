@@ -29,3 +29,6 @@ papers/md/ref23-*.md
 penilaian-anggota*/
 *penilaian-anggota*
 *peer-eval*
+
+# Local archives (PDF bundles): local reading only
+*.rar
