@@ -58,7 +58,7 @@ Kelompok 9: GIZHA PRADIPTA (164231011), AISYA RIZKYA HIDAYAH (164231034), PRIMAR
 2. **Result**. Bangun analisis di `src/` dengan satu entry point per percobaan. Selesai jika setiap angka yang akan masuk makalah memiliki berkas metrik di `experiments/EXP-NNN/`, `config.yaml` berisi seed dan hash data, dan `uv sync --frozen` lalu `uv run python ...` mereproduksi angka itu.
 3. **Render**. Tulis naskah memakai pointer **Format** dan **Math**. Selesai jika naskah lulus cek visual: abstract maksimal 350 kata, minimal 25 referensi jurnal dengan DOI aktif, tidak ada bullet di badan teks, tabel dan gambar terbaca, serta tidak ada angka tanpa sumber.
 4. **Package**. Kumpulkan syntax dan data Tugas 2. Selesai jika perintah menjalankan analisis tercantum jelas dan manifest data menyebut sumber, hash, dan tanggal unduh; Lampiran 2 tiap anggota tersimpan di luar repo.
-5. **Gate**. Verifikasi lalu commit. Selesai jika hasil render diperiksa, `git status -s` bersih, dan commit atomic Conventional Commit sudah dibuat. Push dan PR tetap menjadi tindakan user.
+5. **Gate**. Verifikasi lalu commit di branch `feat/`, `docs/`, atau `fix/`, push branch itu, lalu buka PR ke `main`. Selesai jika `git status -s` bersih, commit atomic Conventional Commit sudah ada, branch ter-push, dan PR memuat body sesuai `docs/agents/pr-body.md`. Merge menjadi tindakan user.
 
 ## Conventions
 
@@ -68,7 +68,9 @@ Kelompok 9: GIZHA PRADIPTA (164231011), AISYA RIZKYA HIDAYAH (164231034), PRIMAR
 - **Notebook**. Beri nama berkas notebook berdasarkan isinya, bukan ID atau nomor percobaan. Path artifact di dalam notebook tetap mengikuti sumbernya.
 - **Naskah**. Bahasa Inggris. Ikuti format UTS untuk font, spasi, indentasi, caption tabel di atas, caption gambar di bawah, warna monokrom, dan matematika OMML. Hindari em dash, en dash, kata hype, dan klaim tanpa bukti. Satu paragraf membawa satu pesan dengan topic sentence.
 - **Bahasa**. Indonesia untuk koordinasi dan catatan internal; Inggris untuk makalah, identifier kode, dan pesan commit. Istilah teknis tetap Inggris. Pakai "penurunan" bukan "regresi" untuk penurunan metrik.
-- **Git**. Commit di branch `feat/`, `docs/`, atau `fix/`. Pesan commit berbentuk `type(scope): deskripsi`. Stage file secara eksplisit dan periksa diff terhadap kunci atau data pribadi sebelum commit. Agen hanya commit lokal, user yang melakukan push dan merge.
+- **Git**. Commit di branch `feat/`, `docs/`, atau `fix/`, bukan di `main`. Pesan commit berbentuk `type(scope): deskripsi`. Stage file secara eksplisit dan periksa diff terhadap kunci atau data pribadi sebelum commit.
+- **PR**. Agen push ke branch `feat/`, `docs/`, atau `fix/` lalu membuka PR ke `main` lewat `gh pr create`, dan boleh memperbarui branch PR yang sama. Merge dan push ke `main` tetap tindakan user. Body PR ditulis sesuai `docs/agents/pr-body.md`: tiga bagian Summary, Evidence, Merge Danger, bahasa Indonesia teknis yang ringkas.
+- **Bloat**. Sebelum push, periksa isi branch dengan `git diff --stat origin/main..HEAD`. Berkas biner, arsip, dan trace verbose tidak masuk commit; ukur ukurannya dan sebut risiko history permanen di bagian Merge Danger.
 
 ## Skill gate
 
