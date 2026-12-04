@@ -121,5 +121,30 @@ class TraceTest(unittest.TestCase):
         self.assertEqual(summary["errors"][0]["error_class"], "RuntimeError")
 
 
+    def test_concurrent_items_keep_their_context(self) -> None:
+        import threading
+
+        with self.make_log({"seed": 1}) as trace:
+            trace.start(mode="full")
+
+            def work(index: int) -> None:
+                with trace.stage("generation"), trace.item(f"item-{index}"):
+                    trace.event("probe", index=index)
+
+            threads = [threading.Thread(target=work, args=(i,)) for i in range(12)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+
+        events = load_events(self.run_dir / "events.jsonl")
+        probes = [event for event in events if event.get("event") == "probe"]
+        self.assertEqual(len(probes), 12)
+        self.assertEqual({e["item_id"] for e in probes}, {f"item-{i}" for i in range(12)})
+        for event in probes:
+            self.assertEqual(event["item_id"], f"item-{event['index']}")
+            self.assertEqual(event["stage"], "generation")
+
+
 if __name__ == "__main__":
     unittest.main()

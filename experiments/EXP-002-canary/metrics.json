@@ -1,0 +1,1098 @@
+{
+  "experiment": "EXP-002-canary",
+  "generated_at": "2026-12-03T16:57:51.320936+00:00",
+  "config_sha256": "e36748b4a13994761a42ae454cce5b1cadb93d38bea135d01280c07e74f8eb5e",
+  "seed": 20261123,
+  "run_id": "EXP-002-canary-20261203T165026459375Z-e36748b4",
+  "attempt": 2,
+  "events_path": "experiments/EXP-002-canary/events.jsonl",
+  "data": {
+    "name": "ITSP",
+    "commit": "0553f683f99403efb5ef440af826c1d229a52376",
+    "archive_sha256": "7d2329ca5cd1009ee0c7518095a13b18fb82a6931750ece27014a83f5d13dec0",
+    "n_items_available": 661,
+    "n_items_admitted": 554,
+    "n_items_selected": 20,
+    "admission": {
+      "n_candidates": 661,
+      "buggy_compile": 611,
+      "correct_compile": 612,
+      "correct_all_tests": 562,
+      "admitted": 554
+    }
+  },
+  "model": {
+    "name": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/inference/go",
+    "temperature": 1.0
+  },
+  "execution": {
+    "n_items": 20,
+    "buggy_compiled": 20,
+    "correct_compiled": 20,
+    "fail_to_pass_items": 20,
+    "fail_to_pass_rate": 1.0,
+    "regression_items": 0,
+    "items_failing_half_tests": 10
+  },
+  "generation": {
+    "n_items": 20,
+    "judge_parseable": 20,
+    "mean_by_dimension": {
+      "authenticity": 4.9833,
+      "clarity": 4.9501,
+      "profile_fit": 4.9833,
+      "no_leakage": 4.8834,
+      "collaboration": 5,
+      "cooperation": 5,
+      "negotiation": 4.9501,
+      "ideas_sharing": 5
+    },
+    "mean_within_item_sd": {
+      "authenticity": 0.0235,
+      "clarity": 0.0706,
+      "profile_fit": 0.0235,
+      "no_leakage": 0.1114,
+      "collaboration": 0.0,
+      "cooperation": 0.0,
+      "negotiation": 0.0706,
+      "ideas_sharing": 0.0
+    },
+    "by_lab": {
+      "Lab-10": {
+        "n_items": 1,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 5,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-11": {
+        "n_items": 3,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 5,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-12": {
+        "n_items": 3,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 4.6667,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 4.889,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-3": {
+        "n_items": 3,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 4.889,
+          "profile_fit": 5,
+          "no_leakage": 5,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 4.889,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-4": {
+        "n_items": 2,
+        "mean_by_dimension": {
+          "authenticity": 4.8335,
+          "clarity": 4.667,
+          "profile_fit": 4.8335,
+          "no_leakage": 4.8335,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-5": {
+        "n_items": 2,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 4.8335,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-6": {
+        "n_items": 3,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 4.7777,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 4.889,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-7": {
+        "n_items": 1,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 5,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-8": {
+        "n_items": 1,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 5,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      },
+      "Lab-9": {
+        "n_items": 1,
+        "mean_by_dimension": {
+          "authenticity": 5,
+          "clarity": 5,
+          "profile_fit": 5,
+          "no_leakage": 5,
+          "collaboration": 5,
+          "cooperation": 5,
+          "negotiation": 5,
+          "ideas_sharing": 5
+        }
+      }
+    },
+    "samples_per_item": 3,
+    "zero_shot": {
+      "n_items": 20,
+      "judge_parseable": 20,
+      "mean_by_dimension": {
+        "authenticity": 4.9,
+        "clarity": 4.9333,
+        "profile_fit": 4.7001,
+        "no_leakage": 4.7668,
+        "collaboration": 4.25,
+        "cooperation": 4.3334,
+        "negotiation": 3.2499,
+        "ideas_sharing": 4.1334
+      },
+      "mean_within_item_sd": {
+        "authenticity": 0.0879,
+        "clarity": 0.0706,
+        "profile_fit": 0.2056,
+        "no_leakage": 0.2119,
+        "collaboration": 0.3705,
+        "cooperation": 0.3941,
+        "negotiation": 0.3579,
+        "ideas_sharing": 0.2763
+      },
+      "by_lab": {
+        "Lab-10": {
+          "n_items": 1,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 5,
+            "no_leakage": 5,
+            "collaboration": 4.333,
+            "cooperation": 4.667,
+            "negotiation": 3.333,
+            "ideas_sharing": 4
+          }
+        },
+        "Lab-11": {
+          "n_items": 3,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 4.889,
+            "no_leakage": 4.5557,
+            "collaboration": 4.6667,
+            "cooperation": 4.6667,
+            "negotiation": 3.3333,
+            "ideas_sharing": 4.4443
+          }
+        },
+        "Lab-12": {
+          "n_items": 3,
+          "mean_by_dimension": {
+            "authenticity": 4.7777,
+            "clarity": 4.7777,
+            "profile_fit": 4.778,
+            "no_leakage": 4.7777,
+            "collaboration": 4.4447,
+            "cooperation": 4.3337,
+            "negotiation": 3.7777,
+            "ideas_sharing": 4.4447
+          }
+        },
+        "Lab-3": {
+          "n_items": 3,
+          "mean_by_dimension": {
+            "authenticity": 4.889,
+            "clarity": 4.889,
+            "profile_fit": 4.5557,
+            "no_leakage": 5,
+            "collaboration": 4.0003,
+            "cooperation": 4.4447,
+            "negotiation": 2.889,
+            "ideas_sharing": 3.778
+          }
+        },
+        "Lab-4": {
+          "n_items": 2,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 4.1665,
+            "no_leakage": 4.8335,
+            "collaboration": 4,
+            "cooperation": 4,
+            "negotiation": 3,
+            "ideas_sharing": 4
+          }
+        },
+        "Lab-5": {
+          "n_items": 2,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 4.8335,
+            "no_leakage": 4.8335,
+            "collaboration": 4.333,
+            "cooperation": 4.333,
+            "negotiation": 3.6665,
+            "ideas_sharing": 4.333
+          }
+        },
+        "Lab-6": {
+          "n_items": 3,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 5,
+            "no_leakage": 4.667,
+            "collaboration": 4.4447,
+            "cooperation": 4.5557,
+            "negotiation": 3.111,
+            "ideas_sharing": 4.2223
+          }
+        },
+        "Lab-7": {
+          "n_items": 1,
+          "mean_by_dimension": {
+            "authenticity": 4,
+            "clarity": 4.667,
+            "profile_fit": 4,
+            "no_leakage": 4.333,
+            "collaboration": 3,
+            "cooperation": 3,
+            "negotiation": 2.333,
+            "ideas_sharing": 3
+          }
+        },
+        "Lab-8": {
+          "n_items": 1,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 4.333,
+            "no_leakage": 5,
+            "collaboration": 4,
+            "cooperation": 4,
+            "negotiation": 3.333,
+            "ideas_sharing": 4
+          }
+        },
+        "Lab-9": {
+          "n_items": 1,
+          "mean_by_dimension": {
+            "authenticity": 5,
+            "clarity": 5,
+            "profile_fit": 5,
+            "no_leakage": 4.667,
+            "collaboration": 4.333,
+            "cooperation": 4.333,
+            "negotiation": 3.333,
+            "ideas_sharing": 4.333
+          }
+        }
+      },
+      "samples_per_item": 3
+    },
+    "leakage": {
+      "chain": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 0,
+        "any_signal": 0
+      },
+      "zero_shot": {
+        "n_tasks": 20,
+        "copied_fixed_line": 0,
+        "full_correct_program": 0,
+        "diagnosis_term": 1,
+        "any_signal": 1
+      }
+    }
+  },
+  "usage": {
+    "calls": 261,
+    "prompt_tokens": 244870,
+    "completion_tokens": 57129,
+    "reasoning_tokens": 0,
+    "cached_tokens": 92800,
+    "list_cost": 0.05736628,
+    "allowance": 0.03441957,
+    "retries": 10
+  },
+  "execution_per_item": [
+    {
+      "item_id": "Lab-10-3242-303760",
+      "buggy": {
+        "compiled": true,
+        "passed": 3,
+        "total": 4,
+        "outcomes": [
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 4,
+        "total": 4,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        2
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-11-3291-305278",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 6,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 6,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-11-3294-305975",
+      "buggy": {
+        "compiled": true,
+        "passed": 4,
+        "total": 5,
+        "outcomes": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 5,
+        "total": 5,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        1
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-11-3297-305932",
+      "buggy": {
+        "compiled": true,
+        "passed": 6,
+        "total": 8,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 8,
+        "total": 8,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        4,
+        7
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-12-3355-307068",
+      "buggy": {
+        "compiled": true,
+        "passed": 3,
+        "total": 9,
+        "outcomes": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 9,
+        "total": 9,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-12-3357-307512",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 7,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 7,
+        "total": 7,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-12-3358-307815",
+      "buggy": {
+        "compiled": true,
+        "passed": 4,
+        "total": 7,
+        "outcomes": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 7,
+        "total": 7,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        4,
+        5
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-3-2812-270293",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 7,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 7,
+        "total": 7,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-3-2813-270393",
+      "buggy": {
+        "compiled": true,
+        "passed": 5,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 6,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        5
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-3-2813-270468",
+      "buggy": {
+        "compiled": true,
+        "passed": 2,
+        "total": 6,
+        "outcomes": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 6,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-4-2833-271927",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 6,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 6,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-4-2833-271989",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 6,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 6,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-5-2868-278098",
+      "buggy": {
+        "compiled": true,
+        "passed": 4,
+        "total": 6,
+        "outcomes": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 6,
+        "total": 6,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-5-2870-278331",
+      "buggy": {
+        "compiled": true,
+        "passed": 6,
+        "total": 7,
+        "outcomes": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 7,
+        "total": 7,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        2
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-6-2935-280333",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 4,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 4,
+        "total": 4,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-6-2936-280501",
+      "buggy": {
+        "compiled": true,
+        "passed": 2,
+        "total": 5,
+        "outcomes": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 5,
+        "total": 5,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        3
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-6-2939-280902",
+      "buggy": {
+        "compiled": true,
+        "passed": 4,
+        "total": 7,
+        "outcomes": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 7,
+        "total": 7,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        1,
+        3,
+        4
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-7-3089-296017",
+      "buggy": {
+        "compiled": true,
+        "passed": 8,
+        "total": 9,
+        "outcomes": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 9,
+        "total": 9,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        1
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-8-3084-297708",
+      "buggy": {
+        "compiled": true,
+        "passed": 3,
+        "total": 4,
+        "outcomes": [
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 4,
+        "total": 4,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        2
+      ],
+      "pass_to_fail_tests": []
+    },
+    {
+      "item_id": "Lab-9-3111-300715",
+      "buggy": {
+        "compiled": true,
+        "passed": 0,
+        "total": 5,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "correct": {
+        "compiled": true,
+        "passed": 5,
+        "total": 5,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "fail_to_pass_tests": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass_to_fail_tests": []
+    }
+  ]
+}

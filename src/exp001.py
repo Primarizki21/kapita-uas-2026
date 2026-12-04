@@ -25,10 +25,13 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
 import uuid
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean, pstdev
@@ -314,7 +317,20 @@ def admitted_items(items: list[dict], cfg: dict, trace: RunLog) -> tuple[list[di
     return admitted, counts
 
 
-def call_llm(cfg: dict, messages: list[dict], session: str, *, temperature: float | None = None) -> str:
+def _retry_delay(exc: urllib.error.HTTPError, attempt: int) -> float:
+    header = exc.headers.get("Retry-After") if exc.headers else None
+    if header:
+        try:
+            return min(120.0, float(header))
+        except ValueError:
+            pass
+    return min(60.0, 2 ** (attempt + 1)) + random.uniform(0, 0.5)
+
+
+def call_llm(
+    cfg: dict, messages: list[dict], session: str, *, temperature: float | None = None,
+    max_tokens: int | None = None,
+) -> tuple[str, dict]:
     key = os.environ.get(cfg["model"]["api_key_env"])
     if not key:
         raise SystemExit(
@@ -326,7 +342,7 @@ def call_llm(cfg: dict, messages: list[dict], session: str, *, temperature: floa
         "model": cfg["model"]["name"],
         "messages": messages,
         "temperature": cfg["model"]["temperature"] if temperature is None else temperature,
-        "max_tokens": cfg["model"]["max_tokens"],
+        "max_tokens": cfg["model"]["max_tokens"] if max_tokens is None else max_tokens,
     }
     for key_name in ("top_p", "frequency_penalty", "presence_penalty"):
         if key_name in cfg["model"]:
@@ -342,27 +358,43 @@ def call_llm(cfg: dict, messages: list[dict], session: str, *, temperature: floa
             cfg["model"]["session_header"]: session,
         },
     )
-    for attempt in range(3):
+    retry_errors: list[dict] = []
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=cfg["model"]["timeout_s"]) as resp:
                 body = json.loads(resp.read().decode())
-            return body["choices"][0]["message"]["content"]
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
-            if attempt == 2:
+                return body["choices"][0]["message"].get("content") or "", {
+                    "usage": body.get("usage") or {},
+                    "log_id": resp.headers.get("x-opencode-log-id"),
+                    "attempts": attempt + 1,
+                    "retry_errors": retry_errors,
+                    "max_tokens": payload["max_tokens"],
+                }
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 5:
                 raise
-            time.sleep(2 * (attempt + 1))
+            retry_errors.append({"attempt": attempt + 1, "error": f"HTTP {exc.code}"})
+            time.sleep(_retry_delay(exc, attempt))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            if attempt == 5:
+                raise
+            retry_errors.append({"attempt": attempt + 1, "error": type(exc).__name__})
+            time.sleep(min(60.0, 2 ** (attempt + 1)) + random.uniform(0, 0.5))
     raise RuntimeError("unreachable")
 
 
 def call_llm_traced(
     cfg: dict, messages: list[dict], session: str,
     trace: RunLog, module: str, *, temperature: float | None = None,
+    max_tokens: int | None = None,
 ) -> str:
     prompt = messages[0]["content"]
     prompt_ref = trace.artifact(f"prompt-{module}-{sha256_text(prompt)[:12]}.txt", prompt)
     began = monotonic()
     try:
-        response = call_llm(cfg, messages, session, temperature=temperature)
+        response, meta = call_llm(
+            cfg, messages, session, temperature=temperature, max_tokens=max_tokens
+        )
     except Exception as exc:
         trace.event(
             "item_prompted", module=module, status="failed",
@@ -378,6 +410,9 @@ def call_llm_traced(
         prompt_sha256=prompt_ref["sha256"], prompt_bytes=prompt_ref["bytes"],
         response_sha256=response_ref["sha256"], response_bytes=response_ref["bytes"],
         latency_s=round(monotonic() - began, 3),
+        usage=meta["usage"], log_id=meta.get("log_id"), attempts=meta.get("attempts", 1),
+        retry_errors=meta.get("retry_errors") or [],
+        max_tokens=meta.get("max_tokens"),
     )
     return response
 
@@ -564,7 +599,10 @@ def generation_for_item(
         )
         selection, chosen = "", None
         for attempt in range(2):
-            selection = call_llm_traced(cfg, [role(persona)], session, trace, "selection")
+            # 2048 truncated 7/554 selection replies before the SELECTED line.
+            selection = call_llm_traced(
+                cfg, [role(persona)], session, trace, "selection", max_tokens=4096
+            )
             number = parse_selection(selection)
             chosen = blocks.get(number) if number else None
             if chosen:
@@ -750,8 +788,102 @@ def audit_only(cfg: dict) -> dict:
     return leakage
 
 
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    return [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def merge_records(path: Path) -> list[dict]:
+    latest = {record["item_id"]: record for record in read_jsonl(path)}
+    merged = [latest[item_id] for item_id in sorted(latest)]
+    path.write_text(
+        "\n".join(json.dumps(record, ensure_ascii=False) for record in merged) + "\n",
+        encoding="utf-8",
+    )
+    return merged
+
+
+def judged(record: dict | None) -> bool:
+    return bool(record and record.get("judge_parse_ok"))
+
+
+def usage_summary(events_path: Path) -> dict:
+    keys = ("calls", "prompt_tokens", "completion_tokens", "reasoning_tokens",
+            "cached_tokens", "list_cost", "allowance", "retries")
+    totals = dict.fromkeys(keys, 0)
+    by_module: dict[str, dict] = {}
+    for event in read_jsonl(events_path):
+        if event.get("event") != "item_prompted" or event.get("status") != "ok":
+            continue
+        usage = event.get("usage") or {}
+        opencode = usage.get("opencode") or {}
+        row = {
+            "calls": 1,
+            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "completion_tokens": int(usage.get("completion_tokens") or 0),
+            "reasoning_tokens": int(
+                (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
+            ),
+            "cached_tokens": int(
+                (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+            ),
+            "list_cost": float(opencode.get("list_cost") or 0.0),
+            "allowance": float(opencode.get("allowance") or 0.0),
+            "retries": max(0, int(event.get("attempts") or 1) - 1),
+        }
+        for target in (totals, by_module.setdefault(event.get("module", "?"),
+                                                   dict.fromkeys(keys, 0))):
+            for key, value in row.items():
+                if isinstance(value, float):
+                    target[key] = round(target[key] + value, 9)
+                else:
+                    target[key] += value
+    return {"totals": totals, "by_module": by_module}
+
+
+def plan_usage(cfg: dict) -> dict:
+    key = os.environ.get(cfg["model"]["api_key_env"])
+    if not key:
+        return {"error": "missing key"}
+    req = urllib.request.Request(
+        cfg["model"]["base_url"].rstrip("/") + "/v1/usage",
+        headers={"Authorization": f"Bearer {key}",
+                 "User-Agent": cfg["model"]["user_agent"]},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=cfg["model"]["timeout_s"]) as resp:
+            return json.loads(resp.read().decode()).get("usage", {})
+    except Exception as exc:
+        return {"error": type(exc).__name__}
+
+
+def judge_by_lab(records: list[dict], items: list[dict], dimensions: list[str]) -> dict:
+    labs = {item["item_id"]: item["lab"] for item in items}
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for record in records:
+        if record.get("judge_parse_ok"):
+            groups[labs[record["item_id"]]].append(record)
+    return {
+        lab: {
+            "n_items": len(rows),
+            "mean_by_dimension": {
+                dimension: round(mean(row["judge_scores"][dimension] for row in rows), 4)
+                for dimension in dimensions
+            },
+        }
+        for lab, rows in sorted(groups.items())
+    }
+
+
 def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> None:
     mode = "prepare" if args.prepare_only else "full"
+    workers = max(1, int(getattr(args, "workers", None)
+                         or cfg.get("run", {}).get("workers", 1)))
     exp_dir = ROOT / "experiments" / cfg["experiment"]
     trace.start(mode=mode, config_sha256=config_sha, data_sha256=cfg["data"]["sha256"])
 
@@ -773,74 +905,126 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
     )
 
     generation = None
+    usage = None
     if not args.prepare_only:
         dimensions = list(cfg["judge"]["rubric"])
         session = str(uuid.uuid5(uuid.NAMESPACE_URL, cfg["experiment"] + cfg["data"]["commit"]))
-        records, zero_shot_records = [], []
-        with trace.stage("generation"):
-            for item in items:
-                with trace.item(item["item_id"]):
+        gen_path = derived / "generations.jsonl"
+        zero_path = derived / "zero_shot.jsonl"
+        chain_done = {record["item_id"]: record for record in read_jsonl(gen_path)}
+        zero_done = {record["item_id"]: record for record in read_jsonl(zero_path)}
+        pending = [
+            item for item in items
+            if not judged(chain_done.get(item["item_id"]))
+            or not judged(zero_done.get(item["item_id"]))
+        ]
+        trace.event("resume", selected=len(items), pending=len(pending),
+                    completed=len(items) - len(pending))
+        write_lock = threading.Lock()
+        plan_start = plan_usage(cfg)
+
+        def process(item: dict) -> tuple[dict, dict]:
+            with trace.item(item["item_id"]), trace.stage("generation"):
+                try:
+                    record = generation_for_item(item, cfg, session, trace)
+                except Exception as exc:
+                    trace.event("generation_failed", stage="proposed",
+                                error_class=type(exc).__name__)
+                    record = {"item_id": item["item_id"], "final_task": "",
+                              "profile": pair_profile(item)}
+                try:
+                    zero = zero_shot_for_item(item, cfg, session, trace)
+                except Exception as exc:
+                    trace.event("generation_failed", stage="zero_shot",
+                                error_class=type(exc).__name__)
+                    zero = {"item_id": item["item_id"], "final_task": "",
+                            "profile": pair_profile(item)}
+                for row, tag in ((record, "proposed"), (zero, "zero-shot")):
+                    if not row["final_task"]:
+                        row.update({"judge_raw": [], "judge_scores": {}, "judge_sd": {},
+                                    "judge_parse_ok": False})
+                        continue
+                    with trace.stage("judge"):
+                        try:
+                            row.update(judge_task(
+                                cfg, row["final_task"], row["profile"], session, trace, tag
+                            ))
+                        except Exception as exc:
+                            trace.event("judge_failed", tag=tag,
+                                        error_class=type(exc).__name__)
+                            row.update({"judge_raw": [], "judge_scores": {}, "judge_sd": {},
+                                        "judge_parse_ok": False})
+            return record, zero
+
+        def checkpoint(record: dict, zero: dict) -> None:
+            with write_lock:
+                for path, row in ((gen_path, record), (zero_path, zero)):
+                    with path.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+        def report(done: int) -> None:
+            if done % 25 == 0 or done == len(pending):
+                print(f"[generation] {done}/{len(pending)} items", flush=True)
+
+        done = 0
+        if workers == 1:
+            for item in pending:
+                checkpoint(*process(item))
+                done += 1
+                report(done)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {pool.submit(process, item): item for item in pending}
+                for future in as_completed(futures):
+                    item = futures[future]
                     try:
-                        records.append(generation_for_item(item, cfg, session, trace))
+                        record, zero = future.result()
                     except Exception as exc:
-                        trace.event(
-                            "generation_failed", stage="proposed",
-                            error_class=type(exc).__name__,
-                        )
-                        records.append({"item_id": item["item_id"], "final_task": "",
-                                        "profile": pair_profile(item)})
-                    try:
-                        zero_shot_records.append(
-                            zero_shot_for_item(item, cfg, session, trace)
-                        )
-                    except Exception as exc:
-                        trace.event(
-                            "generation_failed", stage="zero_shot",
-                            error_class=type(exc).__name__,
-                        )
-                        zero_shot_records.append({"item_id": item["item_id"], "final_task": "",
-                                                  "profile": pair_profile(item)})
-        with trace.stage("judge"):
-            for record, tag in (
-                *((record, "proposed") for record in records),
-                *((record, "zero-shot") for record in zero_shot_records),
-            ):
-                if not record["final_task"]:
-                    record.update({"judge_raw": [], "judge_scores": {}, "judge_sd": {},
-                                   "judge_parse_ok": False})
-                    continue
-                with trace.item(record["item_id"]):
-                    record.update(judge_task(
-                        cfg, record["final_task"], record["profile"], session, trace, tag
-                    ))
-            (derived / "generations.jsonl").write_text(
-                "\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
-                encoding="utf-8",
-            )
-            (derived / "zero_shot.jsonl").write_text(
-                "\n".join(json.dumps(r, ensure_ascii=False) for r in zero_shot_records) + "\n",
-                encoding="utf-8",
-            )
-            generation = {
-                **judge_summary(records, dimensions),
+                        trace.event("item_failed", error_class=type(exc).__name__)
+                        record = {"item_id": item["item_id"], "final_task": "",
+                                  "profile": pair_profile(item)}
+                        zero = {"item_id": item["item_id"], "final_task": "",
+                                "profile": pair_profile(item)}
+                    checkpoint(record, zero)
+                    done += 1
+                    report(done)
+
+        records = merge_records(gen_path)
+        zero_shot_records = merge_records(zero_path)
+        chain_summary = judge_summary(records, dimensions)
+        chain_summary["by_lab"] = judge_by_lab(records, items, dimensions)
+        zero_summary = judge_summary(zero_shot_records, dimensions)
+        zero_summary["by_lab"] = judge_by_lab(zero_shot_records, items, dimensions)
+        generation = {
+            **chain_summary,
+            "samples_per_item": int(cfg["judge"]["samples"]),
+            "zero_shot": {
+                **zero_summary,
                 "samples_per_item": int(cfg["judge"]["samples"]),
-                "zero_shot": {
-                    **judge_summary(zero_shot_records, dimensions),
-                    "samples_per_item": int(cfg["judge"]["samples"]),
-                },
-            }
-            leakage = {
-                "run_id": trace.run_id,
-                "chain": leakage_summary(records, items),
-                "zero_shot": leakage_summary(zero_shot_records, items),
-            }
-            (exp_dir / "leakage.json").write_text(
-                json.dumps(leakage, indent=2) + "\n", encoding="utf-8"
-            )
-            generation["leakage"] = {
-                arm: arm_data["counts"] for arm, arm_data in leakage.items()
-                if arm != "run_id"
-            }
+            },
+        }
+        leakage = {
+            "run_id": trace.run_id,
+            "chain": leakage_summary(records, items),
+            "zero_shot": leakage_summary(zero_shot_records, items),
+        }
+        (exp_dir / "leakage.json").write_text(
+            json.dumps(leakage, indent=2) + "\n", encoding="utf-8"
+        )
+        generation["leakage"] = {
+            arm: arm_data["counts"] for arm, arm_data in leakage.items()
+            if arm != "run_id"
+        }
+        usage = usage_summary(exp_dir / "events.jsonl")
+        usage.update({
+            "experiment": cfg["experiment"],
+            "run_id": trace.run_id,
+            "model": cfg["model"]["name"],
+            "plan": {"start": plan_start, "end": plan_usage(cfg)},
+        })
+        (exp_dir / "usage-summary.json").write_text(
+            json.dumps(usage, indent=2) + "\n", encoding="utf-8"
+        )
 
     metrics = {
         "experiment": cfg["experiment"],
@@ -866,6 +1050,7 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
         },
         "execution": execution,
         "generation": generation,
+        "usage": usage["totals"] if usage else None,
         "execution_per_item": exec_results,
     }
     (exp_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
@@ -888,12 +1073,14 @@ def run(cfg: dict, args: argparse.Namespace, trace: RunLog, config_sha: str) -> 
         n_items=len(items),
         n_items_admitted=len(admitted),
         judge_samples=None if args.prepare_only else cfg["judge"]["samples"],
+        workers=workers,
     )
     with (ROOT / "experiments/LEDGER.md").open("a", encoding="utf-8") as fh:
         fh.write(
             f"| {datetime.now(timezone.utc).date()} | {cfg['experiment']} | "
             f"structured prompts elicit collaborative debugging | seed={cfg['seed']}, "
-            f"n={len(items)}, admitted={len(admitted)}, mode={mode}, run_id={trace.run_id} | "
+            f"n={len(items)}, admitted={len(admitted)}, mode={mode}, "
+            f"workers={workers}, run_id={trace.run_id} | "
             f"fail_to_pass={execution['fail_to_pass_rate']} | "
             f"{'data verified only' if args.prepare_only else 'generation recorded'} |\n"
         )
@@ -913,6 +1100,7 @@ def main() -> None:
     parser.add_argument("--config", default=str(ROOT / "experiments/EXP-001/config.yaml"))
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--workers", type=int, default=None)
     args = parser.parse_args()
     load_dotenv()
 

@@ -1,0 +1,21 @@
+{
+  "experiment": "EXP-002-canary",
+  "run_id": "EXP-002-canary-20261203T165026459375Z-e36748b4",
+  "attempt": 2,
+  "config_sha256": "e36748b4a13994761a42ae454cce5b1cadb93d38bea135d01280c07e74f8eb5e",
+  "git_sha": "e38e4a3d32d0c1926869aae01fc29c10357ade2d",
+  "started_utc": "2026-12-03T16:50:26.459364+00:00",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "wall_time_s": 444.919,
+  "peak_rss_mb": 41.11,
+  "data_sha256": "7d2329ca5cd1009ee0c7518095a13b18fb82a6931750ece27014a83f5d13dec0",
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "pyyaml": "6.0.4",
+  "model": "deepseek-v4.1-flash",
+  "gateway": "https://opencode.ai/inference/go",
+  "n_items": 20,
+  "n_items_admitted": 554,
+  "judge_samples": 3,
+  "workers": 4
+}

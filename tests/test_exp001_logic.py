@@ -189,5 +189,91 @@ class AdmissionCacheTest(unittest.TestCase):
             self.assertEqual(loaded, counts)
 
 
+class RetryAndCheckpointTest(unittest.TestCase):
+    cfg = {
+        "model": {
+            "api_key_env": "OPENCODE_TEST_KEY", "base_url": "https://example.test",
+            "chat_path": "/v1/chat/completions", "name": "m", "temperature": 0.0,
+            "max_tokens": 8, "session_header": "x-opencode-session",
+            "user_agent": "test/1.0", "timeout_s": 5,
+        },
+    }
+
+    def test_retry_after_then_usage_returned(self) -> None:
+        import urllib.error
+        from email.message import Message
+
+        headers = Message()
+        headers["Retry-After"] = "0"
+        error = urllib.error.HTTPError("https://example.test", 429, "rate", headers, None)
+        body = {
+            "choices": [{"message": {"content": "OK"}}],
+            "usage": {"prompt_tokens": 3, "completion_tokens": 2,
+                      "opencode": {"list_cost": 0.5, "allowance": 0.3}},
+        }
+
+        class Response:
+            headers = {"x-opencode-log-id": "log-1"}
+
+            def read(self) -> bytes:
+                return json.dumps(body).encode()
+
+            def __enter__(self) -> "Response":
+                return self
+
+            def __exit__(self, *args) -> bool:
+                return False
+
+        with patch.dict(exp001.os.environ, {"OPENCODE_TEST_KEY": "key"}), \
+                patch.object(exp001.urllib.request, "urlopen",
+                             side_effect=[error, Response()]), \
+                patch.object(exp001.time, "sleep") as sleep:
+            content, meta = exp001.call_llm(
+                self.cfg, [{"role": "user", "content": "hi"}], "session"
+            )
+
+        self.assertEqual(content, "OK")
+        self.assertEqual(meta["attempts"], 2)
+        self.assertEqual(meta["usage"]["prompt_tokens"], 3)
+        self.assertEqual(meta["log_id"], "log-1")
+        self.assertEqual(meta["retry_errors"], [{"attempt": 1, "error": "HTTP 429"}])
+        sleep.assert_called_once()
+
+    def test_traced_call_logs_usage(self) -> None:
+        class Trace:
+            def __init__(self) -> None:
+                self.events = []
+
+            def artifact(self, name: str, text: str) -> dict:
+                return {"sha256": "x", "bytes": len(text)}
+
+            def event(self, name: str, **fields) -> None:
+                self.events.append((name, fields))
+
+        trace = Trace()
+        meta = {"usage": {"prompt_tokens": 1}, "log_id": "log-2", "attempts": 2}
+        with patch.object(exp001, "call_llm", return_value=("OK", meta)):
+            exp001.call_llm_traced(
+                self.cfg, [{"role": "user", "content": "hi"}], "session", trace, "module"
+            )
+        event = [fields for name, fields in trace.events if name == "item_prompted"][0]
+        self.assertEqual(event["usage"], {"prompt_tokens": 1})
+        self.assertEqual(event["log_id"], "log-2")
+        self.assertEqual(event["attempts"], 2)
+
+    def test_merge_records_keeps_latest_attempt(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "generations.jsonl"
+            path.write_text(
+                '{"item_id": "b", "judge_parse_ok": false}\n'
+                '{"item_id": "a", "judge_parse_ok": true}\n'
+                '{"item_id": "b", "judge_parse_ok": true}\n',
+                encoding="utf-8",
+            )
+            rows = exp001.merge_records(path)
+        self.assertEqual([row["item_id"] for row in rows], ["a", "b"])
+        self.assertTrue(rows[1]["judge_parse_ok"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,7 @@
 """Plot EXP-001 trace artifacts. Missing data is reported, never invented."""
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from experiment_report import load_events, summarize
 ROOT = Path(__file__).resolve().parents[1]
 EXP_DIR = ROOT / "experiments" / "EXP-001"
 OUT_DIR = ROOT / "experiments" / "outputs" / "EXP-001" / "figures"
+TITLE = "EXP-001"
 
 
 def plot_stage_timeline(summary: dict) -> None:
@@ -27,7 +29,7 @@ def plot_stage_timeline(summary: dict) -> None:
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.barh([r[0] for r in rows], [r[2] for r in rows], left=[r[1] for r in rows])
     ax.set_xlabel("seconds since run start")
-    ax.set_title("EXP-001 stage timeline")
+    ax.set_title(f"{TITLE} stage timeline")
     fig.tight_layout()
     fig.savefig(OUT_DIR / "stage_timeline.png", dpi=150)
     plt.close(fig)
@@ -46,7 +48,7 @@ def plot_pass_rates(metrics: dict) -> None:
     ax.set_ylim(-0.05, 1.05)
     ax.set_xlabel("item order")
     ax.set_ylabel("pass rate")
-    ax.set_title("EXP-001 pass rate per item")
+    ax.set_title(f"{TITLE} pass rate per item")
     ax.legend()
     fig.tight_layout()
     fig.savefig(OUT_DIR / "pass_rate_per_item.png", dpi=150)
@@ -74,7 +76,7 @@ def plot_judge(metrics: dict) -> None:
     ax.set_xticks(list(positions), dimensions, rotation=20, ha="right")
     ax.set_ylim(0, scale)
     ax.set_ylabel(f"mean score (1-{scale})")
-    ax.set_title("EXP-001 judge scores")
+    ax.set_title(f"{TITLE} judge scores")
     ax.legend()
     fig.tight_layout()
     fig.savefig(OUT_DIR / "judge_scores.png", dpi=150)
@@ -106,7 +108,7 @@ def plot_ablations(metrics: dict) -> None:
     ax.set_xticks(list(positions), dimensions, rotation=20, ha="right")
     ax.set_ylim(0, scale)
     ax.set_ylabel(f"mean score (1-{scale})")
-    ax.set_title("EXP-001 leave-one-out ablations")
+    ax.set_title(f"{TITLE} leave-one-out ablations")
     ax.legend(ncol=4, fontsize=8)
     fig.tight_layout()
     fig.savefig(OUT_DIR / "ablation_scores.png", dpi=150)
@@ -125,13 +127,20 @@ def plot_failures(summary: dict, metrics: dict) -> None:
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.bar(["compile failed", "run failed"], [compile_failures, runtime_failures])
     ax.set_ylabel("count")
-    ax.set_title("EXP-001 failure breakdown")
+    ax.set_title(f"{TITLE} failure breakdown")
     fig.tight_layout()
     fig.savefig(OUT_DIR / "failure_breakdown.png", dpi=150)
     plt.close(fig)
 
 
 def main() -> None:
+    global EXP_DIR, OUT_DIR, TITLE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--experiment", default="EXP-001")
+    args = parser.parse_args()
+    EXP_DIR = ROOT / "experiments" / args.experiment
+    OUT_DIR = ROOT / "experiments" / "outputs" / args.experiment / "figures"
+    TITLE = args.experiment
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     plt.style.use("grayscale")
     summary = summarize(load_events(EXP_DIR / "events.jsonl"))

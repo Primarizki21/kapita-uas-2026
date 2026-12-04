@@ -11,6 +11,7 @@ import json
 import platform
 import subprocess
 import sys
+import threading
 import traceback
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -77,11 +78,27 @@ class RunLog:
         self.started_utc = datetime.now(timezone.utc).isoformat()
         self.run_id = f"{experiment_id}-{utc_stamp()}-{self.config_sha256[:8]}"
         self.attempt = self._next_attempt()
-        self._stage = ""
-        self._item_id = ""
+        self._local = threading.local()
+        self._lock = threading.Lock()
         self._mono_start = monotonic()
         self._wall_start = time()
         self._fh = None
+
+    @property
+    def _stage(self) -> str:
+        return getattr(self._local, "stage", "")
+
+    @_stage.setter
+    def _stage(self, value: str) -> None:
+        self._local.stage = value
+
+    @property
+    def _item_id(self) -> str:
+        return getattr(self._local, "item_id", "")
+
+    @_item_id.setter
+    def _item_id(self, value: str) -> None:
+        self._local.item_id = value
 
     def _next_attempt(self) -> int:
         if not self.events_path.is_file():
@@ -134,8 +151,10 @@ class RunLog:
         if self._item_id:
             event["item_id"] = self._item_id
         event.update(payload)
-        self._fh.write(json.dumps(event, ensure_ascii=False, default=str) + "\n")
-        self._fh.flush()
+        line = json.dumps(event, ensure_ascii=False, default=str) + "\n"
+        with self._lock:
+            self._fh.write(line)
+            self._fh.flush()
 
     def start(self, *, mode: str, config_sha256: str | None = None, **payload: Any) -> None:
         self._write(
@@ -180,7 +199,8 @@ class RunLog:
 
     def artifact(self, name: str, text: str) -> dict:
         """Store raw text locally; return only a reference safe for committed events."""
-        (self.local_dir / name).write_text(text, encoding="utf-8")
+        with self._lock:
+            (self.local_dir / name).write_text(text, encoding="utf-8")
         return {"artifact": name, "sha256": sha256_text(text), "bytes": len(text.encode("utf-8"))}
 
     def fail(self, exc: BaseException) -> None:

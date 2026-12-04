@@ -1,0 +1,6739 @@
+{
+  "run_id": "EXP-002-20261203T210826005771Z-83ef237f",
+  "chain": {
+    "counts": {
+      "n_tasks": 554,
+      "copied_fixed_line": 5,
+      "full_correct_program": 0,
+      "diagnosis_term": 0,
+      "any_signal": 5
+    },
+    "items": [
+      {
+        "item_id": "Lab-10-3237-303388",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3237-303425",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303622",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303624",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303711",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303722",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303873",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303914",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303918",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303919",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303923",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303934",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303947",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303949",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304143",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304151",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304160",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304163",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304171",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304200",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304203",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304221",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304223",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303496",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303500",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303532",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303535",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303550",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303555",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303561",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3242-303760",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3242-303769",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304028",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304030",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304032",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304077",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304261",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304267",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304272",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304289",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304322",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304328",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304331",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304335",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304338",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3291-305277",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3291-305278",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305710",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305752",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305756",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305767",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305782",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305789",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305971",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305975",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305992",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305996",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306003",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306016",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306033",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306036",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306054",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306056",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305333",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305369",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305374",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305394",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305401",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305833",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305837",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305841",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305850",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305865",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305867",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305893",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305932",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305935",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3298-306143",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3298-306161",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305587",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305607",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305628",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305640",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305660",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305667",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305681",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307008",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307020",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307027",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307064",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307068",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307077",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307083",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307084",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307102",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307263",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307281",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307309",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307311",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307320",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307322",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307332",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307362",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307512",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307516",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307557",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307589",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307777",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307782",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307785",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307790",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307799",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307809",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307815",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307822",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307842",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307854",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307862",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307139",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307164",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307175",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307186",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307207",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307211",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307214",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307222",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307393",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307408",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307438",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307439",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307446",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307449",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307473",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3362-307961",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3362-307966",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270010",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270011",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270022",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270052",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270053",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270054",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270057",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270081",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270084",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270090",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270100",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270138",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270142",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270150",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270151",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270162",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270168",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270194",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270201",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270211",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270220",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270227",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270272",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270276",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270277",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270280",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270283",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270285",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270293",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270294",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270296",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270297",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270304",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270305",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270310",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270324",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270327",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270330",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270334",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270349",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270357",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270391",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270393",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270399",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270401",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270404",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270406",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270423",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270425",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270444",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270454",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270456",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270463",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270465",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270466",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270468",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270469",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270483",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271034",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271039",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271043",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271056",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271080",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271081",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271083",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271084",
+        "copied_fixed_lines": [
+          "return 0;"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271090",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271093",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271095",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271100",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271106",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271116",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271150",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271152",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271154",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271188",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271191",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271192",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271203",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271228",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271239",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271241",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271276",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271281",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271291",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271306",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271315",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271326",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271328",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271338",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271340",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271353",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271368",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271410",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271424",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271430",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271443",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271445",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271447",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271451",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271455",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271463",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271464",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271471",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271491",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271504",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271506",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271528",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271532",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271543",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271565",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271569",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271574",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271575",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271605",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271621",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271625",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271655",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271670",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271671",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271685",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271689",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271754",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271757",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271793",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271797",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271801",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271804",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271814",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271815",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271817",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271818",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271826",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271845",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271851",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271855",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271858",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271867",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271876",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271912",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271916",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271920",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271922",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271927",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271944",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271946",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271965",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271975",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271977",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271982",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271983",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271986",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271987",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271989",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271990",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271993",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-272004",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277497",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277519",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277524",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277526",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277528",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277541",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277543",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277575",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277578",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277580",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277585",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277594",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277609",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277637",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277671",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277680",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277685",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277692",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277699",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277711",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277714",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277755",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277780",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277796",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277798",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277802",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277808",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277819",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277827",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277860",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277861",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277912",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277924",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277943",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277945",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277950",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277966",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278023",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278042",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278050",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278051",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278052",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278098",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278102",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278146",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278197",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278216",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278223",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278232",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278243",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278270",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278271",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278274",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278279",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278288",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278290",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278298",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278321",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278331",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278343",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278351",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278396",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278398",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278415",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278417",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278419",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278446",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278451",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278454",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278457",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278458",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278461",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278486",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278494",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278496",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279945",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279952",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279991",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279994",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-280004",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-280020",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280079",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280102",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280113",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280127",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280141",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280208",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280215",
+        "copied_fixed_lines": [
+          "12 -299 9199"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280223",
+        "copied_fixed_lines": [
+          "333 22 1"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280226",
+        "copied_fixed_lines": [
+          "100 65 72",
+          "100 65 72 91",
+          "100 65 72 91 52"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280231",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280238",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280259",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280288",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280333",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280334",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280339",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280354",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280356",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280399",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280415",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280455",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280478",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280482",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280484",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280501",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280511",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280513",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280520",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280530",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280534",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280566",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280572",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280581",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280592",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280594",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280596",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280609",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280631",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280702",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280707",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280710",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280715",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280723",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280726",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280727",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280734",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280735",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280740",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280747",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280754",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280776",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280785",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280787",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280796",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280834",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280855",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280857",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280874",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280884",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280886",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280896",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280902",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295396",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295416",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295418",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295443",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295459",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295460",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295637",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295639",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295675",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295679",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295685",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295686",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295698",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295711",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295726",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295738",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295888",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295903",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295934",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295938",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295949",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295962",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295964",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295985",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296161",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296191",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296198",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296208",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296215",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296218",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296227",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3079-295540",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3079-295576",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3079-295587",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295769",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295775",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295784",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295814",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295815",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295842",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295849",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296015",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296017",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296082",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296092",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296108",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3090-296304",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3090-296350",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297279",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297318",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297336",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297338",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297349",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297405",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297411",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297432",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297445",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297453",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297459",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297462",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297466",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297468",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297481",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3083-297563",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297652",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297655",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297672",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297697",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297698",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297706",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297708",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297732",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297733",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297746",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3086-297913",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3086-297958",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3087-298068",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3087-298110",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-299999",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300001",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300014",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300048",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300051",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300058",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300064",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300237",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300255",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300283",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300294",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300296",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300309",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300324",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300336",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300486",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300501",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300527",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300531",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300536",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300560",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300562",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300579",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300581",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300583",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300772",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300775",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300783",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300796",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300126",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300147",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300149",
+        "copied_fixed_lines": [
+          "{{{{}}}}"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300188",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3110-300448",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300617",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300628",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300643",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300673",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300706",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300715",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3112-300874",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      }
+    ]
+  },
+  "zero_shot": {
+    "counts": {
+      "n_tasks": 554,
+      "copied_fixed_line": 2,
+      "full_correct_program": 0,
+      "diagnosis_term": 24,
+      "any_signal": 26
+    },
+    "items": [
+      {
+        "item_id": "Lab-10-3237-303388",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3237-303425",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303622",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303624",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303711",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3238-303722",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303873",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303914",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303918",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303919",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303923",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303934",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303947",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3239-303949",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304143",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304151",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304160",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304163",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304171",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304200",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304203",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3240-304221",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "out of bounds"
+        ]
+      },
+      {
+        "item_id": "Lab-10-3240-304223",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303496",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303500",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303532",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303535",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303550",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303555",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3241-303561",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3242-303760",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3242-303769",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304028",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304030",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304032",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3243-304077",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304261",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304267",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304272",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304289",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304322",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304328",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304331",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304335",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-10-3244-304338",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3291-305277",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3291-305278",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305710",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305752",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305756",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305767",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305782",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3293-305789",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305971",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305975",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305992",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-305996",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306003",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306016",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306033",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306036",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306054",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3294-306056",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305333",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305369",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305374",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305394",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3295-305401",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305833",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305837",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305841",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305850",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305865",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305867",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305893",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305932",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3297-305935",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3298-306143",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the fix is"
+        ]
+      },
+      {
+        "item_id": "Lab-11-3298-306161",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the problem is"
+        ]
+      },
+      {
+        "item_id": "Lab-11-3299-305587",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305607",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305628",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305640",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305660",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305667",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-11-3299-305681",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307008",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307020",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307027",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307064",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307068",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307077",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307083",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307084",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3355-307102",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307263",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307281",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307309",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307311",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307320",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307322",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3356-307332",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "fix by"
+        ]
+      },
+      {
+        "item_id": "Lab-12-3356-307362",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307512",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307516",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307557",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3357-307589",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307777",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307782",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307785",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307790",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307799",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307809",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307815",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307822",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307842",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307854",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3358-307862",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307139",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307164",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307175",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307186",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307207",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307211",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the bug is"
+        ]
+      },
+      {
+        "item_id": "Lab-12-3359-307214",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3359-307222",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307393",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307408",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307438",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307439",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307446",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307449",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3360-307473",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3362-307961",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-12-3362-307966",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270010",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270011",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270022",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270052",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270053",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270054",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270057",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270081",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270084",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270090",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2810-270100",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270138",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270142",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270150",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270151",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270162",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270168",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270194",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270201",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270211",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270220",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2811-270227",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270272",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270276",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270277",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270280",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270283",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270285",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270293",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270294",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270296",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270297",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270304",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270305",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270310",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270324",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270327",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270330",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270334",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270349",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2812-270357",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270391",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270393",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270399",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270401",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270404",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270406",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270423",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270425",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270444",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270454",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270456",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270463",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270465",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270466",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270468",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270469",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-3-2813-270483",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271034",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271039",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271043",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271056",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271080",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271081",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271083",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271084",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271090",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271093",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271095",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the problem is"
+        ]
+      },
+      {
+        "item_id": "Lab-4-2824-271100",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271106",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2824-271116",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271150",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271152",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271154",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271188",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271191",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271192",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271203",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271228",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271239",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2825-271241",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271276",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271281",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271291",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271306",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271315",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271326",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271328",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the bug is"
+        ]
+      },
+      {
+        "item_id": "Lab-4-2827-271338",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271340",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "fix by"
+        ]
+      },
+      {
+        "item_id": "Lab-4-2827-271353",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2827-271368",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271410",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271424",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271430",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271443",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271445",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271447",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271451",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271455",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271463",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271464",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271471",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271491",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271504",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2828-271506",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271528",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271532",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271543",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271565",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271569",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271574",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271575",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271605",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271621",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2830-271625",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271655",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271670",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271671",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271685",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271689",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271754",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2831-271757",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271793",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271797",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271801",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271804",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271814",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271815",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271817",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271818",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271826",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271845",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271851",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271855",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271858",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271867",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2832-271876",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271912",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271916",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271920",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the fix is"
+        ]
+      },
+      {
+        "item_id": "Lab-4-2833-271922",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271927",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the problem lies"
+        ]
+      },
+      {
+        "item_id": "Lab-4-2833-271944",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271946",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271965",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271975",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271977",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271982",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271983",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271986",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "off by one"
+        ]
+      },
+      {
+        "item_id": "Lab-4-2833-271987",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271989",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271990",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-271993",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-4-2833-272004",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277497",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277519",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277524",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277526",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277528",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277541",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277543",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the problem is"
+        ]
+      },
+      {
+        "item_id": "Lab-5-2864-277575",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277578",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277580",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277585",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277594",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2864-277609",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277637",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277671",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277680",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277685",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277692",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277699",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277711",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2865-277714",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277755",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277780",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277796",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277798",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277802",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277808",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277819",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277827",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277860",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2866-277861",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277912",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277924",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277943",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277945",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277950",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2867-277966",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278023",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278042",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278050",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278051",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278052",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278098",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2868-278102",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278146",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278197",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278216",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278223",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278232",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2869-278243",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278270",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278271",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278274",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278279",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278288",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278290",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278298",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278321",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278331",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278343",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2870-278351",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278396",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278398",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278415",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278417",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278419",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278446",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278451",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278454",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278457",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278458",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278461",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "fix by"
+        ]
+      },
+      {
+        "item_id": "Lab-5-2871-278486",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278494",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-5-2871-278496",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279945",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279952",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279991",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-279994",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-280004",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2932-280020",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280079",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280102",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280113",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280127",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2933-280141",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280208",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280215",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280223",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "off-by-one"
+        ]
+      },
+      {
+        "item_id": "Lab-6-2934-280226",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280231",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280238",
+        "copied_fixed_lines": [
+          "2 5 27 18",
+          "2 5 27 18 6",
+          "2 5 27 18 6 -2"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280259",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2934-280288",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280333",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280334",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280339",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280354",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280356",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280399",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2935-280415",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280455",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280478",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280482",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280484",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280501",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280511",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280513",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280520",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280530",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2936-280534",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280566",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280572",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280581",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280592",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280594",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280596",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280609",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2937-280631",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280702",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280707",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280710",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "off by one"
+        ]
+      },
+      {
+        "item_id": "Lab-6-2938-280715",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280723",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280726",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the fix is"
+        ]
+      },
+      {
+        "item_id": "Lab-6-2938-280727",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280734",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280735",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280740",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the fix is"
+        ]
+      },
+      {
+        "item_id": "Lab-6-2938-280747",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280754",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "off-by-one"
+        ]
+      },
+      {
+        "item_id": "Lab-6-2938-280776",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280785",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280787",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2938-280796",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280834",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280855",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280857",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280874",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280884",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280886",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280896",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-6-2939-280902",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295396",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295416",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295418",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295443",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295459",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3075-295460",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295637",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295639",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295675",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295679",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295685",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295686",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295698",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295711",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3076-295726",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "fix by"
+        ]
+      },
+      {
+        "item_id": "Lab-7-3076-295738",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "off by one"
+        ]
+      },
+      {
+        "item_id": "Lab-7-3077-295888",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295903",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295934",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295938",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295949",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295962",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295964",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3077-295985",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296161",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296191",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296198",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296208",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296215",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296218",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3078-296227",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3079-295540",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3079-295576",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3079-295587",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295769",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295775",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295784",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295814",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295815",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295842",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3080-295849",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296015",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296017",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296082",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296092",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3089-296108",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3090-296304",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-7-3090-296350",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297279",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the fault is"
+        ]
+      },
+      {
+        "item_id": "Lab-8-3081-297318",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297336",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "off by one"
+        ]
+      },
+      {
+        "item_id": "Lab-8-3081-297338",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3081-297349",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297405",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297411",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297432",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297445",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297453",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297459",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297462",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "fix by"
+        ]
+      },
+      {
+        "item_id": "Lab-8-3082-297466",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297468",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3082-297481",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3083-297563",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297652",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297655",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297672",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297697",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297698",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297706",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297708",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297732",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297733",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3084-297746",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3086-297913",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3086-297958",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3087-298068",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-8-3087-298110",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-299999",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300001",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300014",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300048",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300051",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300058",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3105-300064",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300237",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300255",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300283",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300294",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300296",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": [
+          "the bug is"
+        ]
+      },
+      {
+        "item_id": "Lab-9-3106-300309",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300324",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3106-300336",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300486",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300501",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300527",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300531",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300536",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300560",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300562",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300579",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300581",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3107-300583",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300772",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300775",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300783",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3108-300796",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300126",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300147",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300149",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3109-300188",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3110-300448",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300617",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300628",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300643",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300673",
+        "copied_fixed_lines": [
+          "1 2 3 4 10"
+        ],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300706",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3111-300715",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      },
+      {
+        "item_id": "Lab-9-3112-300874",
+        "copied_fixed_lines": [],
+        "full_correct_program": false,
+        "diagnosis_terms": []
+      }
+    ]
+  }
+}
