@@ -1,0 +1,96 @@
+{
+  "experiment": "EXP-002",
+  "source_run_id": "EXP-002-20261203T210826005771Z-83ef237f",
+  "config_sha256": "83ef237fe5ecbf0d84f750059c6bb15d20570bdbb3379fe2eec4898897f03f29",
+  "generated_at": "2026-12-04T11:38:32+00:00",
+  "n_items": 554,
+  "rows": {
+    "items": 554,
+    "judge": 2770,
+    "exemplars": 5
+  },
+  "columns": {
+    "items": [
+      "item_id",
+      "lab",
+      "difficulty_proxy",
+      "n_tests",
+      "statement_chars",
+      "buggy_chars",
+      "buggy_lines",
+      "correct_chars",
+      "correct_lines",
+      "changed_lines",
+      "buggy_passed",
+      "buggy_total",
+      "correct_passed",
+      "correct_total",
+      "fail_to_pass",
+      "pass_to_fail"
+    ],
+    "judge": [
+      "item_id",
+      "arm",
+      "judge_parse_ok",
+      "authenticity",
+      "clarity",
+      "profile_fit",
+      "no_leakage",
+      "collaboration",
+      "cooperation",
+      "negotiation",
+      "ideas_sharing",
+      "authenticity_sd",
+      "clarity_sd",
+      "profile_fit_sd",
+      "no_leakage_sd",
+      "collaboration_sd",
+      "cooperation_sd",
+      "negotiation_sd",
+      "ideas_sharing_sd",
+      "final_task_chars"
+    ]
+  },
+  "sources": {
+    "data/processed/EXP-002/items.jsonl": {
+      "sha256": "b37ced665c3386905ebefaf032964960c8a53f7f21bf4172388cf78d8bfcc794",
+      "bytes": 2937221
+    },
+    "data/processed/EXP-002/generations.jsonl": {
+      "sha256": "5212f52897cd8da7606d6bde792b81c1513ee9608b30b319c9df385282a4d585",
+      "bytes": 9343712
+    },
+    "data/processed/EXP-002/zero_shot.jsonl": {
+      "sha256": "f9915a0642affe38bf812c63b46693e2dc430eab22c818f11d4a56b42b1dcde0",
+      "bytes": 1275582
+    },
+    "data/processed/EXP-002/ablation-no_context.jsonl": {
+      "sha256": "972dc159cbc2c5adf09e28589194057a467d65ba0903a8623e26907e70a3c0dd",
+      "bytes": 9047451
+    },
+    "data/processed/EXP-002/ablation-no_personalization.jsonl": {
+      "sha256": "9a0b50a6d79508c402703e76c48b0e6c8d27b7689238cdd4ac665b2d247b50be",
+      "bytes": 6032835
+    },
+    "data/processed/EXP-002/ablation-no_socialization.jsonl": {
+      "sha256": "2d8329e78226df32604045fde9925a7dc3b464f87db61476416cf61ab385ded5",
+      "bytes": 4669423
+    },
+    "experiments/EXP-002/metrics.json": {
+      "sha256": "4a0d591f0f61ef552e7d2bcb0f9477867adf88546bbc248142d7e972ce232705",
+      "bytes": 358399
+    },
+    "experiments/EXP-002/ablations.json": {
+      "sha256": "af86aae169c9eac96531c0e753a5ece82752ca8871f0db2deaede3f7f7ac0b5a",
+      "bytes": 7496
+    },
+    "experiments/EXP-002/leakage.json": {
+      "sha256": "5ebe0f6fc8520e2dbdda7258ff664168be40f137bd4ae079fff136eab678a353",
+      "bytes": 179102
+    },
+    "experiments/EXP-002/usage-summary.json": {
+      "sha256": "2164fb310cc8b3df47938656e572271336c617f71d5357fc2364f2b6e289aa27",
+      "bytes": 4503
+    }
+  }
+}
