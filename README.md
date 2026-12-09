@@ -1,6 +1,25 @@
 # kapita-uas-2026
 
-Repositori UAS Kapita Selekta Sains Data Gasal 2026/2027, kelompok 9, topik 1. EXP-002 menjalankan adaptasi kerangka SocioMathLLM untuk menghasilkan collaborative debugging tasks dari 554 butir ITSP: tiga modul prompt, judge delapan dimensi ber-anchor, satu arm zero-shot, tiga arm ablasi, audit kebocoran, dan jejak audit tiap run. Angka makalah harus bisa ditelusur sampai artifact di `experiments/EXP-002/`.
+Repositori UAS Kapita Selekta Sains Data Gasal 2026/2027, kelompok 9, topik 1: bahan makalah UAS dan syntax plus data Tugas 2. Eksperimen utama EXP-002 mengadaptasi kerangka SocioMathLLM untuk menghasilkan *collaborative debugging tasks* dari program C mahasiswa. Setiap angka di makalah ditelusur sampai artifact di `experiments/EXP-002/`.
+
+## Ringkasan
+
+Studi ini adaptasi struktural, bukan replikasi SocioMathLLM: urutan tiga modul prompt dan tujuannya dipertahankan, artefak dan cara mengukurnya diganti (rincian di [Hubungan dengan SocioMathLLM](#hubungan-dengan-sociomathllm) dan `docs/SCOPE.md`).
+
+Input EXP-002 adalah pasangan program ITSP: pernyataan soal, kode buggy mahasiswa, kode correct, dan test bawaan. Dari 661 kandidat, 554 pasangan lolos admission (buggy dan correct terkompilasi, correct lulus semua test) dan semuanya dipakai. Output tiap pasangan adalah satu tugas debugging bersama untuk dua programmer: gejala teramati dan test yang gagal, tanpa membocorkan lokasi, penyebab, atau perbaikan defect, ditambah pembagian peran dan empat seksi sosial (collaboration, cooperation, negotiation, ideas sharing).
+
+| Tahap | Isi |
+|---|---|
+| Contextualization | Membuat kandidat tugas dari pernyataan soal dan kedua program |
+| Personalization | Memilih kandidat berdasarkan profil pasangan programmer (selisih pengalaman dan pembagian peran) |
+| Socialization | Menulis empat seksi sosial ke tugas terpilih |
+| Judge | Rubrik delapan dimensi ber-anchor (1, 3, 5), tiga sampel per tugas |
+| Pembanding | Satu arm zero-shot dan tiga arm ablasi leave-one-out (NC, NP, NS) |
+| Audit | Kompilasi dan test, audit kebocoran leksikal, jejak audit tiap run |
+
+Hasil run `EXP-002-20261203T210826005771Z-83ef237f` (`experiments/EXP-002/metrics.json`, `ablations.json`, `leakage.json`): skor mean pipeline penuh 4.96-5.00 pada semua dimensi, tetapi nilai yang menumpuk di langit-langit skala itu hanya dibaca sebagai deskripsi run, bukan bukti pipeline lebih baik. Menghapus socialization menurunkan empat dimensi sosial ke sekitar 3.2-4.0, sedangkan menghapus contextualization atau personalization tidak terdeteksi judge. Flag kebocoran leksikal: 5 dari 554 tugas rantai (0.9%) melawan 26 dari 554 zero-shot (4.7%).
+
+Batas klaim: satu model lewat satu gateway, profil pasangan hipotetis, tanpa panel manusia, tanpa uji dengan mahasiswa, dan audit kebocoran leksikal satu peninjau. Cara menjalankan dan memeriksa ulang ada di [Setup dan run](#setup-dan-run); audit perkembangan tanpa panggilan API cukup menjalankan `--audit-only` atau membuka notebook EDA di [Test dan notebook](#test-dan-notebook).
 
 ## Hubungan dengan SocioMathLLM
 
